@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi cuenta · GO Skin Care &amp; Beauty</title>
+  <meta name="description" content="Ingresa o crea tu cuenta de GO Skin Care &amp; Beauty para guardar tus favoritos, tu carrito y el historial de tus pedidos.">
+  <meta name="theme-color" content="#fbf7ef">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/inicio.css">
+  <link rel="stylesheet" href="assets/css/paginas.css">
+</head>
+<body data-pagina="cuenta">
+  <a class="saltar" href="#cuenta">Saltar al contenido</a>
+  <div id="go-shell-top"></div>
+
+  <main id="cuenta">
+    <div id="cuenta-cargando" class="contenedor" style="min-height:46vh;display:grid;place-items:center">
+      <div class="adm-cargando">
+        <div class="adm-spinner"></div>
+        <span>Cargando tu cuenta…</span>
+      </div>
+    </div>
+
+    <!-- ================= Acceso: ingresar / crear cuenta ================= -->
+    <section class="acceso" id="cuenta-acceso" hidden>
+      <div class="contenedor acceso__grid">
+        <div class="acceso__arte">
+          <img src="assets/img/demo/about.jpg" alt="Ritual de skincare de GO Skin Care &amp; Beauty" loading="lazy">
+          <div class="acceso__frase">
+            <p>Tu rutina, tus favoritos y tus pedidos en un solo lugar.</p>
+            <span>GO Skin Care &amp; Beauty</span>
+          </div>
+        </div>
+
+        <div class="acceso__caja">
+          <img class="acceso__logo" src="assets/img/brand/logo-completo.png" alt="GO Skin Care &amp; Beauty" width="150" height="66">
+          <span class="sobretitulo">Mi cuenta</span>
+
+          <div class="pestanas" role="tablist" aria-label="Acceso a tu cuenta" style="margin-top:1rem">
+            <button type="button" role="tab" data-pestana-acceso="ingresar" aria-selected="true">Ingresar</button>
+            <button type="button" role="tab" data-pestana-acceso="registrar" aria-selected="false" tabindex="-1">Crear cuenta</button>
+          </div>
+
+          <h1 class="acceso__titulo" id="acceso-titulo">Ingresa a tu cuenta</h1>
+          <p class="acceso__bajada" id="acceso-bajada">Guarda tus favoritos y revisa tus pedidos desde cualquier dispositivo.</p>
+
+          <!-- Ingresar -->
+          <form class="form-acceso" id="form-ingresar" novalidate style="margin-top:1.25rem">
+            <div class="campo">
+              <label for="ingresar-email">Correo electrónico</label>
+              <input id="ingresar-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+            <div class="campo">
+              <label for="ingresar-clave">Contraseña</label>
+              <div class="campo__clave">
+                <input id="ingresar-clave" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required>
+                <button type="button" class="campo__ojo" data-ver-clave="ingresar-clave" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--oscuro btn--bloque btn--grande">Ingresar</button>
+            <p class="form-acceso__nota">¿Todavía no tienes cuenta? Toca «Crear cuenta» arriba. Es opcional: también puedes comprar como invitada.</p>
+          </form>
+
+          <!-- Crear cuenta -->
+          <form class="form-acceso" id="form-registrar" hidden novalidate style="margin-top:1.25rem">
+            <div class="campo">
+              <label for="registrar-nombre">Tu nombre</label>
+              <input id="registrar-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="80" placeholder="Ej. María Pérez">
+            </div>
+            <div class="campo">
+              <label for="registrar-email">Correo electrónico</label>
+              <input id="registrar-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+            <div class="campo">
+              <label for="registrar-clave">Contraseña</label>
+              <div class="campo__clave">
+                <input id="registrar-clave" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                <button type="button" class="campo__ojo" data-ver-clave="registrar-clave" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <span class="campo__ayuda">Usa al menos 6 caracteres. Puedes mostrar la contraseña con el ícono del ojo.</span>
+            </div>
+            <button type="submit" class="btn btn--oscuro btn--bloque btn--grande">Crear mi cuenta</button>
+            <p class="form-acceso__nota">Con tu cuenta conservás el carrito, los favoritos y el historial de pedidos en cualquier dispositivo. El envío y el pago se siguen coordinando por WhatsApp.</p>
+          </form>
+
+          <div id="acceso-aviso" hidden></div>
+
+          <p class="form-acceso__nota" style="margin-top:1.25rem">
+            ¿Problemas para ingresar? Escríbenos por
+            <a href="cuenta.html" data-wa target="_blank" rel="noopener">WhatsApp</a>
+            y te ayudamos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Panel de la cuenta ================= -->
+    <section class="cuenta" id="cuenta-panel" hidden>
+      <div class="contenedor">
+        <div class="cuenta__cabeza">
+          <div>
+            <span class="sobretitulo">Mi cuenta</span>
+            <h1 class="cuenta__hola" id="cuenta-hola">Hola</h1>
+            <p class="cuenta__meta">
+              <span id="cuenta-email"></span>
+              <span class="estado-pill" id="cuenta-rol" hidden>Cliente</span>
+            </p>
+          </div>
+          <button type="button" class="btn btn--claro" id="cuenta-salir">Cerrar sesión</button>
+        </div>
+
+        <div id="cuenta-bloqueo" class="aviso-caja aviso-caja--error" hidden style="margin-top:1.25rem">
+          <span>Tu cuenta está bloqueada. Escríbenos por WhatsApp para revisarlo.</span>
+        </div>
+
+        <div class="cuenta__pestanas" role="tablist" aria-label="Secciones de tu cuenta">
+          <button type="button" role="tab" class="chip activo" data-pestana-cuenta="pedidos" aria-selected="true">Mis pedidos</button>
+          <button type="button" role="tab" class="chip" data-pestana-cuenta="favoritos" aria-selected="false" tabindex="-1">Favoritos</button>
+          <button type="button" role="tab" class="chip" data-pestana-cuenta="datos" aria-selected="false" tabindex="-1">Mis datos</button>
+        </div>
+
+        <div class="cuenta__panel">
+          <div id="panel-pedidos" data-panel-cuenta="pedidos"></div>
+          <div id="panel-favoritos" data-panel-cuenta="favoritos" hidden></div>
+          <div id="panel-datos" data-panel-cuenta="datos" hidden>
+            <div class="cuenta-bloque">
+              <h3>Tus datos</h3>
+              <p>Actualiza tu nombre y un teléfono de contacto para agilizar tus pedidos. El correo es el de tu cuenta y no se cambia desde acá.</p>
+              <form id="form-datos" novalidate>
+                <div class="campo">
+                  <label for="datos-nombre">Nombre</label>
+                  <input id="datos-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" placeholder="Ej. María Pérez">
+                </div>
+                <div class="campo">
+                  <label for="datos-telefono">Teléfono / WhatsApp (opcional)</label>
+                  <input id="datos-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" placeholder="Ej. +58 412-0000000">
+                </div>
+                <div class="campo">
+                  <label for="datos-email">Correo electrónico</label>
+                  <input id="datos-email" name="email" type="email" readonly tabindex="-1">
+                </div>
+                <button type="submit" class="btn btn--oscuro">Guardar cambios</button>
+              </form>
+              <hr>
+              <div id="solicitud-admin-caja"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="go-shell-bottom"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/iconos.js"></script>
+  <script src="assets/js/nucleo.js"></script>
+  <script src="assets/js/estado.js"></script>
+  <script src="assets/js/tarjetas.js"></script>
+  <script src="assets/js/checkout.js"></script>
+  <script src="assets/js/pagina-cuenta.js"></script>
+</body>
+</html>

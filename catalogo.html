@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo · GO Skin Care &amp; Beauty</title>
+  <meta name="description" content="Explora el catálogo de GO Skin Care &amp; Beauty: limpieza, tratamiento, hidratación, protección solar, maquillaje y antiedad. Precios en USD.">
+  <meta name="theme-color" content="#fbf7ef">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/inicio.css">
+  <link rel="stylesheet" href="assets/css/paginas.css">
+</head>
+<body data-pagina="catalogo">
+  <a class="saltar" href="#catalogo">Saltar al contenido</a>
+  <div id="go-shell-top"></div>
+
+  <main>
+    <section class="pagina-cabeza">
+      <div class="contenedor">
+        <span class="sobretitulo sobretitulo--centrado">Catálogo</span>
+        <h1 class="pagina-cabeza__titulo">Todo para tu <em>rutina.</em></h1>
+        <p class="pagina-cabeza__texto">Explora por categoría o busca por nombre, marca o activo. Precios en dólares (USD); el envío y el pago se coordinan por WhatsApp.</p>
+      </div>
+    </section>
+
+    <section class="filtros" aria-label="Filtros del catálogo">
+      <div class="contenedor filtros__caja">
+        <div class="filtros__fila">
+          <div class="buscador">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="catalogo-buscar" placeholder="Buscar por nombre, marca o activo…" aria-label="Buscar en el catálogo" autocomplete="off">
+            <button type="button" class="buscador__limpiar" id="catalogo-limpiar" aria-label="Limpiar búsqueda" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <select class="orden" id="catalogo-orden" aria-label="Ordenar productos">
+            <option value="relevancia">Relevancia</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+            <option value="nombre">Nombre A–Z</option>
+          </select>
+          <label class="interruptor">
+            <input type="checkbox" id="catalogo-disponibles">
+            <span class="interruptor__pista" aria-hidden="true"></span>
+            <span>Solo disponibles</span>
+          </label>
+        </div>
+        <div class="chips" id="catalogo-chips" role="group" aria-label="Filtrar por categoría"></div>
+      </div>
+    </section>
+
+    <section class="catalogo" id="catalogo">
+      <div class="contenedor">
+        <div class="catalogo__meta">
+          <p class="catalogo__conteo" id="catalogo-conteo" aria-live="polite"></p>
+        </div>
+        <div class="productos-grid" id="catalogo-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="go-shell-bottom"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/iconos.js"></script>
+  <script src="assets/js/nucleo.js"></script>
+  <script src="assets/js/estado.js"></script>
+  <script src="assets/js/tarjetas.js"></script>
+  <script src="assets/js/checkout.js"></script>
+  <script src="assets/js/pagina-catalogo.js"></script>
+</body>
+</html>

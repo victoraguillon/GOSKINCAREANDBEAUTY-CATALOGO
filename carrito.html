@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi carrito · GO Skin Care &amp; Beauty</title>
+  <meta name="description" content="Revisa tu carrito de GO Skin Care &amp; Beauty y concreta tu pedido por WhatsApp con envío y pago coordinados por el equipo.">
+  <meta name="theme-color" content="#fbf7ef">
+  <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/inicio.css">
+  <link rel="stylesheet" href="assets/css/paginas.css">
+</head>
+<body data-pagina="carrito">
+  <a class="saltar" href="#carrito">Saltar al contenido</a>
+  <div id="go-shell-top"></div>
+
+  <main>
+    <section class="pagina-cabeza">
+      <div class="contenedor">
+        <span class="sobretitulo sobretitulo--centrado">Tu pedido</span>
+        <h1 class="pagina-cabeza__titulo">Tu <em>carrito.</em></h1>
+        <p class="pagina-cabeza__texto">Revisa los productos, ajusta cantidades y confirma tu pedido. El envío y el pago se coordinan por WhatsApp con una persona del equipo.</p>
+      </div>
+    </section>
+
+    <section class="contenedor" id="carrito" style="padding-bottom: clamp(3rem, 6vw, 5rem)">
+      <div id="carrito-estado" aria-live="polite">
+        <div class="adm-cargando" style="min-height:26vh">
+          <div class="adm-spinner"></div>
+          <span>Cargando tu carrito…</span>
+        </div>
+      </div>
+      <div id="carrito-aviso"></div>
+      <div class="carrito-grid" id="carrito-grid" hidden>
+        <div class="carrito-lista" id="carrito-lista"></div>
+        <aside class="resumen" aria-label="Resumen del pedido">
+          <h2 class="resumen__titulo">Resumen</h2>
+          <div id="carrito-resumen-cuerpo"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="go-shell-bottom"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/iconos.js"></script>
+  <script src="assets/js/nucleo.js"></script>
+  <script src="assets/js/estado.js"></script>
+  <script src="assets/js/tarjetas.js"></script>
+  <script src="assets/js/checkout.js"></script>
+  <script src="assets/js/pagina-carrito.js"></script>
+</body>
+</html>
