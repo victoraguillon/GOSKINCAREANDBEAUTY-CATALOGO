@@ -115,7 +115,7 @@
       const o = opcionesConfirmacion || {};
       let decidido = false;
       const html =
-        '<div class="adm-modal__cabeza"><h2>' + esc(o.titulo || "¿Confirmás?") + "</h2>" +
+        '<div class="adm-modal__cabeza"><h2>' + esc(o.titulo || "¿Confirmas?") + "</h2>" +
           (o.texto ? "<p>" + esc(o.texto) + "</p>" : "") +
         "</div>" +
         '<div class="adm-modal__pie">' +
@@ -841,7 +841,7 @@
       html +=
         '<div class="adm-vacio" style="width:100%;padding:1.4rem .75rem;border:1.5px dashed var(--linea-fuerte);border-radius:14px">' +
           "<strong>Todavía no hay fotos</strong>" +
-          "<span>Sube una o más imágenes (JPG, PNG o WebP). Las comprimimos automáticamente antes de guardarlas. Si no agregás fotos, se muestra una imagen de reemplazo.</span>" +
+          "<span>Sube una o más imágenes (JPG, PNG o WebP). Las comprimimos automáticamente antes de guardarlas. Si no agregas fotos, se muestra una imagen de reemplazo.</span>" +
         "</div>";
     } else {
       html += imgs.map((src, i) =>
@@ -889,7 +889,7 @@
     return (
       '<div class="adm-modal__cabeza">' +
         "<h2>" + (esNuevo ? "Nuevo <em>producto</em>" : "Editar <em>producto</em>") + "</h2>" +
-        "<p>" + (esNuevo ? "Completa los datos y guarda. Lo vas a ver en la tienda según los interruptores de publicación." : "Modifica lo que necesites. Los cambios se reflejan apenas guardás.") + "</p>" +
+        "<p>" + (esNuevo ? "Completa los datos y guarda. Lo vas a ver en la tienda según los interruptores de publicación." : "Modifica lo que necesites. Los cambios se reflejan apenas guardas.") + "</p>" +
       "</div>" +
       '<form id="adm-form-producto" class="adm-form" novalidate autocomplete="off">' +
         '<div class="campo ancho"><label for="adm-prod-nombre">Nombre del producto *</label>' +
@@ -941,7 +941,7 @@
             '<label class="adm-toggle adm-toggle--alerta"><input type="checkbox" name="disponible"' + check("disponible", true) + '><span class="adm-toggle__pista"></span><span>Disponible para comprar</span></label>' +
             '<label class="adm-toggle"><input type="checkbox" name="destacado"' + check("destacado", false) + '><span class="adm-toggle__pista"></span><span>Destacado en portada</span></label>' +
           "</div>" +
-          '<span class="campo__ayuda">Si lo ocultás, no aparece en el catálogo. Si lo marcás agotado, se muestra con la etiqueta «Agotado» y no se puede sumar al carrito.</span></div>' +
+          '<span class="campo__ayuda">Si lo ocultas, no aparece en el catálogo. Si lo marcas agotado, se muestra con la etiqueta «Agotado» y no se puede sumar al carrito.</span></div>' +
         '<div id="adm-prod-error" class="aviso-caja aviso-caja--error ancho" hidden></div>' +
         '<div class="adm-modal__pie ancho">' +
           (esNuevo ? "" : '<button type="button" class="btn btn--peligro btn--pequeno" data-borrar-producto-modal>' + icono("basura") + " Eliminar producto</button>") +
@@ -1178,7 +1178,7 @@
     if (!archivo || !/^image\/(jpeg|jpg|png|webp|avif)$/i.test(archivo.type || "")) {
       throw new Error("Formato no admitido. Usa JPG, PNG, WebP o AVIF.");
     }
-    if (archivo.size > 25 * 1024 * 1024) throw new Error("La imagen supera los 25 MB. Achicá su tamaño e intenta de nuevo.");
+    if (archivo.size > 25 * 1024 * 1024) throw new Error("La imagen supera los 25 MB. Reduce su tamaño e intenta de nuevo.");
     const img = await cargarImagenLocal(archivo);
     const anchoOriginal = img.naturalWidth || img.width;
     const altoOriginal = img.naturalHeight || img.height;
@@ -1246,7 +1246,7 @@
     cont.innerHTML =
       cabecera(
         "Categorías",
-        "Organizá el catálogo por tipo de producto. El orden define cómo aparecen los filtros en la tienda y en la portada.",
+        "Organiza el catálogo por tipo de producto. El orden define cómo aparecen los filtros en la tienda y en la portada.",
         '<button type="button" class="btn btn--oscuro" data-nueva-categoria>' + icono("mas") + " Nueva categoría</button>"
       ) +
       '<div class="adm-lista">' + filas + "</div>";
@@ -1315,7 +1315,7 @@
     const html =
       '<div class="adm-modal__cabeza">' +
         "<h2>" + (esNueva ? "Nueva <em>categoría</em>" : "Editar <em>categoría</em>") + "</h2>" +
-        "<p>Agrupá productos por necesidad o tipo de cuidado. Los clientes la ven como filtro en el catálogo.</p>" +
+        "<p>Agrupa productos por necesidad o tipo de cuidado. Los clientes la ven como filtro en el catálogo.</p>" +
       "</div>" +
       '<form id="adm-form-categoria" class="adm-form" novalidate autocomplete="off">' +
         '<div class="campo ancho"><label for="adm-cat-nombre">Nombre *</label>' +
@@ -1330,7 +1330,7 @@
           '<textarea id="adm-cat-descripcion" name="descripcion" maxlength="220" placeholder="Ej. para mantener la piel cómoda e hidratada.">' + esc(c.descripcion || "") + "</textarea></div>" +
         '<div class="campo ancho"><span class="campo__etiqueta">Visibilidad</span>' +
           '<div class="adm-interruptores"><label class="adm-toggle adm-toggle--apagado"><input type="checkbox" name="visible"' + (c.visible ? " checked" : "") + '><span class="adm-toggle__pista"></span><span>Visible en la tienda</span></label></div>' +
-          '<span class="campo__ayuda">Si la ocultás, desaparece de los filtros y de la portada, pero sus productos siguen publicados.</span></div>' +
+          '<span class="campo__ayuda">Si la ocultas, desaparece de los filtros y de la portada, pero sus productos siguen publicados.</span></div>' +
         '<div id="adm-cat-error" class="aviso-caja aviso-caja--error ancho" hidden></div>' +
         '<div class="adm-modal__pie ancho">' +
           (esNueva ? "" : '<button type="button" class="btn btn--peligro btn--pequeno" data-borrar-categoria-modal>' + icono("basura") + " Eliminar categoría</button>") +
@@ -1615,13 +1615,13 @@
             '<span class="campo__ayuda">Código de país + número, solo dígitos. Ej. 58 412 108 4502 → 584121084502.</span></div>' +
           '<div class="campo"><label for="adm-aj-email">Correo de contacto</label>' +
             '<input id="adm-aj-email" name="email_contacto" type="email" maxlength="120" value="' + esc(a.email_contacto || "") + '" placeholder="hola@tutienda.com (opcional)">' +
-            '<span class="campo__ayuda">Si lo dejás vacío, no se muestra en el pie de página.</span></div>' +
+            '<span class="campo__ayuda">Si lo dejas vacío, no se muestra en el pie de página.</span></div>' +
           '<div class="campo"><label for="adm-aj-ig-usuario">Usuario de Instagram *</label>' +
             '<input id="adm-aj-ig-usuario" name="instagram_usuario" maxlength="60" value="' + esc(a.instagram_usuario || "") + '" placeholder="skincarebeautygoma" required>' +
             '<span class="campo__ayuda">Sin la arroba. Se muestra como @usuario en el pie.</span></div>' +
           '<div class="campo"><label for="adm-aj-ig-url">Enlace de Instagram *</label>' +
             '<input id="adm-aj-ig-url" name="instagram" type="url" maxlength="200" value="' + esc(a.instagram || "") + '" placeholder="https://www.instagram.com/skincarebeautygoma/" required>' +
-            '<span class="campo__ayuda">Si lo dejás vacío, se arma solo con el usuario.</span></div>' +
+            '<span class="campo__ayuda">Si lo dejas vacío, se arma solo con el usuario.</span></div>' +
           '<div class="adm-form__seccion">Portada</div>' +
           '<div class="campo"><label for="adm-aj-hero-etiqueta">Etiqueta superior *</label>' +
             '<input id="adm-aj-hero-etiqueta" name="hero_etiqueta" maxlength="90" value="' + esc(a.hero_etiqueta || "") + '" required></div>' +
@@ -1633,7 +1633,7 @@
           '<div class="adm-form__seccion">Cintillo y envíos</div>' +
           '<div class="campo ancho"><label for="adm-aj-banner">Texto del cintillo superior *</label>' +
             '<textarea id="adm-aj-banner" name="banner_texto" maxlength="180" rows="2" required>' + esc(a.banner_texto || "") + "</textarea>" +
-            '<span class="campo__ayuda">Separá cada frase con «·» o «|». Se usa en la barra de anuncio y en la cinta animada de la portada.</span></div>' +
+            '<span class="campo__ayuda">Separa cada frase con «·» o «|». Se usa en la barra de anuncio y en la cinta animada de la portada.</span></div>' +
           '<div class="campo ancho"><label for="adm-aj-envios">Mensaje de envíos y pagos *</label>' +
             '<textarea id="adm-aj-envios" name="envios_texto" maxlength="260" rows="3" required>' + esc(a.envios_texto || "") + "</textarea>" +
             '<span class="campo__ayuda">Aparece en la ficha de cada producto, en el carrito y en el pie. Debe dejar claro que el envío y el pago se coordinan por WhatsApp.</span></div>' +
@@ -1680,7 +1680,7 @@
       let whatsapp = whatsappCrudo;
       if (whatsapp.length === 11 && whatsapp.charAt(0) === "0" && whatsapp.charAt(1) === "4") whatsapp = "58" + whatsapp.slice(1);
       else if (whatsapp.length === 10 && whatsapp.charAt(0) === "4") whatsapp = "58" + whatsapp;
-      if (whatsapp.length < 10) { aviso("Revisa el número de WhatsApp: incluí el código de país y el número completo (solo dígitos)."); return; }
+      if (whatsapp.length < 10) { aviso("Revisa el número de WhatsApp: incluye el código de país y el número completo (solo dígitos)."); return; }
 
       const email = v("adm-aj-email");
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { aviso("Revisa que el correo de contacto esté bien escrito o déjalo vacío."); return; }
@@ -1737,7 +1737,7 @@
         if (igUrl) igUrl.value = urlIg;
         GO.aplicarEnlacesWa(document);
         GO.toast("Ajustes guardados. Ya se aplican en la tienda.");
-        aviso("Ajustes guardados. Recargá la tienda para verlos si la tenías abierta en otra pestaña.", "exito");
+        aviso("Ajustes guardados. Recarga la tienda para verlos si la tenías abierta en otra pestaña.", "exito");
       } catch (error) {
         aviso(mensajeGuardado(error));
       }

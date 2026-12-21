@@ -189,7 +189,7 @@
 
     document.title = producto.nombre + (producto.marca ? " · " + producto.marca : "") + " | GO Skin Care & Beauty";
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", producto.resumen || ("Comprá " + producto.nombre + " original en GO Skin Care & Beauty. Pedidos por WhatsApp."));
+    if (meta) meta.setAttribute("content", producto.resumen || ("Compra " + producto.nombre + " original en GO Skin Care & Beauty. Pedidos por WhatsApp."));
 
     cont.innerHTML = htmlFicha(producto);
     conectarFicha(producto);

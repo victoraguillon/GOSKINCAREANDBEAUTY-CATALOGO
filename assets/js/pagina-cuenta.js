@@ -51,7 +51,7 @@
     if (titulo) titulo.textContent = esIngresar ? "Ingresa a tu cuenta" : "Crea tu cuenta";
     if (bajada) bajada.textContent = esIngresar
       ? "Guarda tus favoritos y revisa tus pedidos desde cualquier dispositivo."
-      : "Es rápido y opcional: con una cuenta conservás tu carrito, tus favoritos y el historial de pedidos.";
+      : "Es rápido y opcional: con una cuenta conservas tu carrito, tus favoritos y el historial de pedidos.";
     avisoAcceso("");
   }
 
@@ -341,14 +341,14 @@
     }
     if (perfil.estado === "bloqueado") {
       caja.innerHTML =
-        '<h3>¿Trabajás con nosotros?</h3>' +
+        '<h3>¿Trabajas con nosotros?</h3>' +
         '<p>Tu cuenta está bloqueada, así que no podemos recibir solicitudes de acceso desde acá. Escríbenos por WhatsApp y lo revisamos.</p>' +
         '<a class="btn btn--wa" data-wa target="_blank" rel="noopener">' + GO.icono("wa") + " Escribir por WhatsApp</a>";
       GO.aplicarEnlacesWa(caja);
       return;
     }
     caja.innerHTML =
-      '<h3>¿Trabajás con nosotros?</h3>' +
+      '<h3>¿Trabajas con nosotros?</h3>' +
       '<p>Si formas parte del equipo de GO Skin Care &amp; Beauty, puedes solicitar acceso al panel administrativo. La administradora principal revisa y aprueba cada solicitud.</p>' +
       '<div class="cuenta-bloque__acciones"><button type="button" class="btn btn--claro" id="btn-solicitar-admin">' + GO.icono("escudo") + " Solicitar acceso al panel</button></div>" +
       '<div id="solicitud-admin-respuesta" style="margin-top:.85rem"></div>';
