@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de uso · Tienda y panel · GO Skin Care &amp; Beauty</title>
+<meta name="description" content="Guía paso a paso de la tienda en línea y el panel administrativo de GO Skin Care &amp; Beauty.">
+<link rel="icon" type="image/png" href="../../assets/img/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#fbf7ef; --arena:#ede1cc; --blush:#e7d6b8; --oro:#a8874f; --oro-oscuro:#8c6f3c;
+    --tinta:#2b2318; --gris:#857769; --linea:#e7dcc8; --linea-fuerte:#d6c6a8; --blanco:#fffdf9;
+    --wa:#1fa855; --wa-oscuro:#128c4a; --vino:#6d1f2c; --verde:#1f6e53;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:"Jost","Segoe UI",system-ui,-apple-system,sans-serif;
+    --radio-s:10px; --radio-m:16px; --radio-l:24px;
+    --sombra:0 18px 50px -24px rgba(43,35,24,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.65;color:var(--tinta);background:#efe7da;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--oro-oscuro);text-decoration:none;border-bottom:1px solid rgba(140,111,60,.35)}
+  a:hover{color:var(--tinta);border-bottom-color:var(--tinta)}
+  strong,b{font-weight:600}
+  em{font-style:italic}
+
+  /* ----- Hoja principal ----- */
+  .hoja{max-width:960px;margin:0 auto;background:var(--crema);box-shadow:0 30px 80px -40px rgba(43,35,24,.35)}
+
+  /* ----- Portada ----- */
+  .portada{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 40px 64px;background:
+      radial-gradient(1200px 600px at 82% 8%,rgba(231,214,184,.75),transparent 60%),
+      radial-gradient(900px 600px at 8% 96%,rgba(237,225,204,.9),transparent 62%),
+      var(--crema);overflow:hidden}
+  .portada::after{content:"";position:absolute;inset:22px;border:1px solid rgba(140,111,60,.28);border-radius:6px;pointer-events:none}
+  .portada__logo{width:250px;max-width:62%;border-radius:6px;margin-bottom:34px}
+  .portada__eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--oro-oscuro);font-weight:500}
+  .portada__eyebrow::before,.portada__eyebrow::after{content:"";width:38px;height:1px;background:var(--linea-fuerte)}
+  .portada h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.4vw,4.5rem);line-height:1.03;letter-spacing:-.01em;margin:18px 0 14px;max-width:15ch}
+  .portada h1 em{font-style:italic;color:var(--oro-oscuro)}
+  .portada__sub{font-size:1.05rem;color:var(--gris);max-width:52ch;line-height:1.7;font-weight:300}
+  .portada__url{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--tinta);color:var(--crema);padding:12px 22px;border-radius:999px;font-size:.86rem;letter-spacing:.06em;font-weight:500}
+  .portada__url span{width:7px;height:7px;border-radius:50%;background:var(--wa);display:inline-block}
+  .portada__pie{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+
+  /* ----- Estructura de contenido ----- */
+  .contenido{padding:0 clamp(22px,6vw,76px) 72px}
+  .seccion{padding:56px 0 8px;border-top:1px solid var(--linea)}
+  .seccion:first-child{border-top:0}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--oro-oscuro);font-weight:500;margin-bottom:10px}
+  .kicker::before{content:"";width:30px;height:1px;background:var(--oro-oscuro)}
+  .kicker__num{font-family:var(--serif);font-size:1.15rem;letter-spacing:0;color:var(--oro);font-weight:500}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.9rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:14px}
+  h2 em{font-style:italic;color:var(--oro-oscuro)}
+  h3{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;margin:34px 0 10px}
+  h4{font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro-oscuro);margin:24px 0 8px}
+  p{max-width:72ch;margin-bottom:12px;color:#3a3126}
+  p.entrada{font-size:1.08rem;color:var(--gris);max-width:64ch;margin-bottom:26px;font-weight:300}
+  .seccion ul,.seccion ol{margin:8px 0 16px 0;padding-left:0;list-style:none;max-width:72ch}
+  .seccion ul li{position:relative;padding-left:24px;margin-bottom:9px;color:#3a3126}
+  .seccion ul li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--oro)}
+  .seccion ol{counter-reset:paso}
+  .seccion ol li{position:relative;padding-left:40px;margin-bottom:12px;color:#3a3126;counter-increment:paso}
+  .seccion ol li::before{content:counter(paso);position:absolute;left:0;top:.05em;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:var(--crema);font-size:.76rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+
+  /* ----- Índice ----- */
+  .indice{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio-l);padding:34px clamp(22px,4vw,44px);box-shadow:var(--sombra);margin-top:28px}
+  .indice__titulo{font-family:var(--serif);font-size:1.9rem;font-weight:400;margin-bottom:6px}
+  .indice__sub{color:var(--gris);font-size:.9rem;margin-bottom:18px}
+  .indice ol{list-style:none;counter-reset:idx;display:grid;grid-template-columns:1fr 1fr;gap:4px 34px;margin:0;padding-left:0;max-width:none}
+  .indice ol li{counter-increment:idx;border-bottom:1px dashed var(--linea);padding:9px 0;margin:0}
+  .indice ol li::before{display:none}
+  .indice a{display:flex;gap:12px;border:0;color:var(--tinta);font-size:.95rem}
+  .indice a::before{content:counter(idx,decimal-leading-zero);font-family:var(--serif);color:var(--oro);font-size:1.05rem;line-height:1.35}
+  .indice a:hover{color:var(--oro-oscuro)}
+
+  /* ----- Cajas y tablas ----- */
+  .caja{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio-m);padding:20px 24px;margin:18px 0;max-width:none}
+  .caja--tip{background:#fbf5e8;border-color:#ead9b8}
+  .caja--wa{background:#eef8f1;border-color:#cfe8d8}
+  .caja--aviso{background:#fdf1ec;border-color:#f0d3c6}
+  .caja__titulo{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-oscuro);margin-bottom:8px}
+  .caja--wa .caja__titulo{color:var(--wa-oscuro)}
+  .caja--aviso .caja__titulo{color:var(--vino)}
+  .caja p:last-child,.caja ul:last-child,.caja ol:last-child{margin-bottom:0}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0 22px;font-size:.92rem;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio-m);overflow:hidden}
+  th{font-family:var(--sans);font-weight:600;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;text-align:left;color:var(--oro-oscuro);background:#f6efe1;padding:12px 16px;border-bottom:1px solid var(--linea)}
+  td{padding:12px 16px;border-bottom:1px solid var(--linea);vertical-align:top;color:#3a3126}
+  tr:last-child td{border-bottom:0}
+  td b{color:var(--tinta)}
+  .tabla-scroll{overflow-x:auto}
+
+  /* ----- Figuras ----- */
+  figure{margin:22px 0 26px}
+  .marco{border-radius:var(--radio-m);overflow:hidden;border:1px solid var(--linea-fuerte);background:var(--blanco);box-shadow:var(--sombra)}
+  .marco img{width:100%;height:auto}
+  figcaption{font-size:.82rem;color:var(--gris);margin-top:10px;line-height:1.5;padding-left:14px;position:relative}
+  figcaption::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:50%;background:var(--oro)}
+  .figuras{display:grid;gap:22px}
+  .figuras--2{grid-template-columns:1fr 1fr}
+  .figuras--movil{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .figuras figure{margin:0}
+  .figuras--movil .marco{border-radius:22px;border-width:5px;border-color:#2b2318}
+  .etiqueta{display:inline-block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--oro-oscuro);background:#f6efe1;border:1px solid #ead9b8;border-radius:999px;padding:3px 11px;margin-right:6px;vertical-align:middle}
+
+  /* ----- Pasos con tarjeta ----- */
+  .doble{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  .tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio-m);padding:20px 22px}
+  .tarjeta h4{margin-top:0}
+  .tarjeta ul{margin-bottom:0}
+
+  /* ----- Cierre / video ----- */
+  .cierre{margin-top:34px;background:var(--tinta);color:#f4ead9;border-radius:var(--radio-l);padding:38px clamp(22px,5vw,48px);display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+  .cierre h2{color:#fffdf9;font-size:2.1rem;margin-bottom:8px}
+  .cierre p{color:#d8cbb6;margin-bottom:0;max-width:46ch}
+  .cierre a.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--oro);color:var(--tinta);border:0;border-radius:999px;padding:15px 26px;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  .cierre a.btn:hover{background:#fffdf9;color:var(--tinta)}
+  .cierre small{display:block;margin-top:10px;color:#bfae95;font-size:.76rem;letter-spacing:.04em;text-align:center}
+
+  .pie{padding:30px clamp(22px,6vw,76px) 42px;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center;font-size:.78rem;color:var(--gris);letter-spacing:.04em}
+  .pie b{color:var(--tinta);font-family:var(--serif);font-size:1.15rem;font-weight:500;letter-spacing:0}
+
+  @media (max-width:760px){
+    .indice ol{grid-template-columns:1fr}
+    .figuras--2,.doble{grid-template-columns:1fr}
+    .figuras--movil{grid-template-columns:1fr 1fr}
+    .figuras--movil figure:last-child{display:none}
+    .cierre{grid-template-columns:1fr}
+    .portada{min-height:auto;padding:80px 28px 70px}
+    table{font-size:.84rem}
+    th,td{padding:10px 12px}
+  }
+
+  /* ----- Impresión / PDF ----- */
+  @page{size:A4;margin:14mm 12mm 16mm}
+  @media print{
+    html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:10.6pt;line-height:1.55}
+    .hoja{max-width:none;box-shadow:none;background:var(--crema)}
+    .portada{min-height:262mm;page-break-after:always;padding:40px 30px}
+    .portada::after{inset:12px}
+    .portada h1{font-size:54pt}
+    .contenido{padding:0 12mm 10mm}
+    .seccion{padding-top:26px}
+    #indice{page-break-after:always;border-top:0;padding-top:8px}
+    #tienda,#panel{page-break-before:always;border-top:0;padding-top:6px}
+    .seccion--pagina{border-top:1px solid var(--linea);padding-top:30px}
+    h2,h3,h4,.kicker{page-break-after:avoid}
+    p.entrada{margin-bottom:16px}
+    #indice ol li{padding:6px 0}
+    h2{font-size:28pt}
+    h3{font-size:17pt;margin-top:22px}
+    h4{margin-top:16px}
+    figure,.caja,.tarjeta,tr,.cierre{page-break-inside:avoid}
+    figcaption{font-size:8.4pt}
+    .marco{box-shadow:none}
+    a{color:var(--oro-oscuro);border-bottom:0}
+    .indice{box-shadow:none;padding:22px 26px}
+    .indice a{font-size:10pt}
+    .cierre{background:var(--tinta) !important}
+    .figuras--movil .marco{border-radius:16px;border-width:4px}
+    .solo-pantalla{display:none !important}
+    .pie{padding-top:16px}
+  }
+</style>
+</head>
+<body>
+<main class="hoja">
+
+  <!-- ============ PORTADA ============ -->
+  <header class="portada" id="portada">
+    <img class="portada__logo" src="../../assets/img/brand/logo-completo.png" alt="GO Skin Care &amp; Beauty">
+    <span class="portada__eyebrow">Guía de uso</span>
+    <h1>Tu tienda y tu panel, <em>paso a paso.</em></h1>
+    <p class="portada__sub">Todo lo que necesitas para publicar productos, atender pedidos por WhatsApp y acompañar a tus clientas desde la tienda en línea y el panel administrativo.</p>
+    <div class="portada__url"><span></span> goskincarebeauty.vercel.app</div>
+    <div class="portada__pie">
+      <span>Edición diciembre 2026</span>
+      <span>Documento para el equipo de GO</span>
+      <span>Incluye video tutorial</span>
+    </div>
+  </header>
+
+  <div class="contenido">
+
+    <!-- ============ ÍNDICE ============ -->
+    <section class="seccion" id="indice" style="padding-top:46px">
+      <div class="kicker"><span class="kicker__num">00</span> Contenido</div>
+      <div class="indice">
+        <div class="indice__titulo">¿Qué encontrarás aquí?</div>
+        <p class="indice__sub">Una guía práctica, con capturas reales de tu sitio. Puedes leerla de principio a fin o ir directo a la sección que necesitas.</p>
+        <ol>
+          <li><a href="#empieza">Antes de empezar: direcciones y accesos</a></li>
+          <li><a href="#tienda">La tienda: lo que ve tu clienta</a></li>
+          <li><a href="#compra">Del catálogo al pedido por WhatsApp</a></li>
+          <li><a href="#cuenta">Mi cuenta: clientas que se registran</a></li>
+          <li><a href="#panel">El panel: tu centro de control</a></li>
+          <li><a href="#productos">Productos: crear, editar y publicar</a></li>
+          <li><a href="#categorias">Categorías: ordenar el catálogo</a></li>
+          <li><a href="#pedidos">Pedidos: preparar, despachar y cerrar</a></li>
+          <li><a href="#ajustes">Ajustes: contacto y textos de portada</a></li>
+          <li><a href="#equipo">Equipo: solicitudes, roles y accesos</a></li>
+          <li><a href="#roles">Quién puede hacer qué</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes y mantenimiento</a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 01 EMPIEZA ============ -->
+    <section class="seccion seccion--pagina" id="empieza">
+      <div class="kicker"><span class="kicker__num">01</span> Antes de empezar</div>
+      <h2>Todo lo que tienes <em>a mano.</em></h2>
+      <p class="entrada">Tu sitio es una página web rápida y liviana que funciona en computadoras, tabletas y celulares. No necesitas instalar nada: se abre desde el navegador y siempre muestra la información más reciente que guardas en el panel.</p>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Página</th><th>Dirección</th><th>Para qué sirve</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Inicio</b></td><td><code>goskincarebeauty.vercel.app</code></td><td>La portada: presentación, categorías, productos destacados y preguntas frecuentes.</td></tr>
+            <tr><td><b>Catálogo</b></td><td><code>/catalogo.html</code></td><td>Todos los productos publicados con búsqueda, filtros y orden.</td></tr>
+            <tr><td><b>Ficha de producto</b></td><td><code>/producto.html?slug=…</code></td><td>Se abre al tocar un producto. Muestra fotos, precio, detalles y botones de compra.</td></tr>
+            <tr><td><b>Carrito</b></td><td><code>/carrito.html</code></td><td>Resumen del pedido, cantidades, total y confirmación por WhatsApp.</td></tr>
+            <tr><td><b>Mi cuenta</b></td><td><code>/cuenta.html</code></td><td>Ingreso y registro de clientas: pedidos, favoritos y datos personales.</td></tr>
+            <tr><td><b>Panel</b></td><td><code>/admin.html</code></td><td>Tu centro de control para productos, categorías, pedidos, ajustes y equipo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="doble">
+        <div class="tarjeta">
+          <h4>Tu acceso como superadministradora</h4>
+          <p>Tu cuenta <b>goskincarebeautydev@gmail.com</b> ya está activa con el rol <b>Superadministradora</b>. Entra en <b>goskincarebeauty.vercel.app/admin.html</b> con tu correo y la contraseña que elegiste al crear la cuenta.</p>
+          <p style="margin-bottom:0">Guarda esa dirección en los favoritos del navegador y, si trabajas desde el celular, agrégala a la pantalla de inicio.</p>
+        </div>
+        <div class="tarjeta">
+          <h4>Cómo leer esta guía</h4>
+          <ul>
+            <li>Los pasos numerados se hacen en el orden indicado.</li>
+            <li>Las palabras en <b>negrita</b> son botones o secciones que verás en pantalla.</li>
+            <li>Las capturas se tomaron en diciembre de 2026 con una cuenta de demostración llamada «Equipo GO». Los datos reales de tu tienda son los que ves al entrar.</li>
+            <li>Los precios siempre se muestran en dólares (USD).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="caja caja--tip">
+        <div class="caja__titulo">Tres ideas que resumen todo</div>
+        <ul>
+          <li><b>La tienda muestra; el panel controla.</b> Lo que cambias en el panel aparece en la tienda al instante.</li>
+          <li><b>El pedido se guarda antes de WhatsApp.</b> Cuando una clienta confirma, el pedido queda registrado en el panel y luego se abre el chat con el mensaje listo.</li>
+          <li><b>El pago y el envío se coordinan por WhatsApp.</b> La web no cobra ni procesa pagos: todo se conversa directamente con la clienta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 02 LA TIENDA ============ -->
+    <section class="seccion seccion--pagina" id="tienda">
+      <div class="kicker"><span class="kicker__num">02</span> La tienda</div>
+      <h2>Lo que ve tu <em>clienta.</em></h2>
+      <p class="entrada">La tienda está pensada para verse elegante y cargar rápido. La misma página se adapta sola al celular: el menú se guarda en el botón de tres líneas y los botones quedan al alcance del pulgar.</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-home.png" alt="Portada de la tienda en escritorio"></div>
+        <figcaption><b>Inicio en escritorio.</b> Arriba, la cinta con el mensaje de la tienda; luego el menú, el título principal, los botones «Explorar el catálogo» y «Pedir asesoría», y el sello dorado de la marca.</figcaption>
+      </figure>
+
+      <h3>La portada, sección por sección</h3>
+      <ul>
+        <li><b>Cinta superior:</b> mensaje corto que editas en <b>Ajustes → Texto del cintillo superior</b>. Por defecto: «Productos originales · Asesoría personalizada · Pedidos por WhatsApp».</li>
+        <li><b>Hero o portada:</b> la etiqueta, el título, la bajada y los dos botones principales. Todo se cambia desde <b>Ajustes</b>.</li>
+        <li><b>Categorías:</b> tarjetas que llevan al catálogo ya filtrado. Su orden y visibilidad se manejan en <b>Categorías</b>.</li>
+        <li><b>Destacados:</b> los productos que marques como <b>Destacado</b> en el panel.</li>
+        <li><b>Cómo comprar y Preguntas frecuentes:</b> explican el proceso y responden las dudas más comunes sin que tengas que intervenir.</li>
+        <li><b>Pie de página:</b> enlaces de contacto, Instagram y WhatsApp. El botón verde flotante de WhatsApp acompaña a la clienta en todas las páginas.</li>
+      </ul>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-home-categorias.png" alt="Sección de categorías en la portada"></div>
+        <figcaption><b>Categorías en la portada.</b> Cada tarjeta resume una necesidad (limpieza, tratamiento, hidratación…) y lleva al catálogo filtrado por esa categoría.</figcaption>
+      </figure>
+
+      <h3>El catálogo</h3>
+      <p>Muestra todos los productos visibles. Arriba del listado encontrarás:</p>
+      <ul>
+        <li><b>Buscador:</b> escribe nombre, marca o activo (por ejemplo «vitamina C» o «Medik8»).</li>
+        <li><b>Orden:</b> relevancia (el orden que definiste en el panel), precio de menor a mayor, de mayor a menor, o nombre.</li>
+        <li><b>Solo disponibles:</b> oculta temporalmente los productos marcados como agotados.</li>
+        <li><b>Filtros de categoría:</b> chips con el número de productos de cada una.</li>
+        <li><b>Etiquetas:</b> los productos destacados llevan el sello «Destacado»; los que no tienen stock muestran «Agotado» y no se pueden añadir al carrito.</li>
+      </ul>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-catalogo.png" alt="Catálogo con filtros, búsqueda y orden"></div>
+        <figcaption><b>Catálogo en escritorio.</b> La búsqueda, el selector de orden, el interruptor «Solo disponibles» y los chips de categoría están siempre a la vista.</figcaption>
+      </figure>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-producto.png" alt="Ficha de producto Skin Silk Barrier Cream"></div>
+        <figcaption><b>Ficha de producto.</b> Galería a la izquierda; a la derecha, marca, nombre, resumen, precio en USD, presentación, disponibilidad, cantidad, «Agregar al carrito», «Pedir por WhatsApp» y el corazón de favoritos.</figcaption>
+      </figure>
+
+      <h3>La ficha del producto</h3>
+      <ul>
+        <li><b>Galería:</b> si hay varias fotos, aparecen miniaturas para cambiar de imagen.</li>
+        <li><b>Precio y presentación:</b> por ejemplo <b>$48.00</b> y <b>50 ml</b>. Las etiquetas de «Disponible» o «Agotado» salen del interruptor <b>Disponible</b> del panel.</li>
+        <li><b>Cantidad:</b> los botones − y + ajustan cuántas unidades quiere la clienta antes de agregar.</li>
+        <li><b>Pedir por WhatsApp:</b> abre un chat directo con el número de la tienda mencionando ese producto, sin pasar por el carrito.</li>
+        <li><b>Corazón:</b> guarda el producto en favoritos. En la cabecera, el ícono del corazón y el de la bolsa muestran cuántos favoritos y artículos lleva.</li>
+        <li><b>Descripción, especificaciones y envío:</b> secciones que se despliegan al tocarlas; la información viene de la ficha que cargas en el panel.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 03 COMPRA ============ -->
+    <section class="seccion seccion--pagina" id="compra">
+      <div class="kicker"><span class="kicker__num">03</span> El pedido</div>
+      <h2>Del catálogo al pedido <em>por WhatsApp.</em></h2>
+      <p class="entrada">Comprar es opcional registrarse: cualquier persona puede armar su carrito como invitada. El pedido se guarda en tu panel antes de abrir WhatsApp, así nunca se pierde una venta.</p>
+
+      <h3>Paso a paso de una compra</h3>
+      <ol>
+        <li>La clienta explora el <b>catálogo</b>, abre un producto y toca <b>Agregar al carrito</b>.</li>
+        <li>Puede sumar más productos; el contador de la bolsa en la cabecera se actualiza al instante.</li>
+        <li>Entra al <b>carrito</b> (<code>/carrito.html</code>), donde ajusta cantidades con − y +, o elimina un producto con el basurero / «Quitar».</li>
+        <li>Escribe su <b>nombre</b> (opcional) y una <b>nota para el equipo</b> (opcional), por ejemplo el horario de entrega preferido.</li>
+        <li>Toca <b>Concretar pedido</b>. Se abre una ventana con el resumen: productos, cantidades, total en USD y los campos opcionales.</li>
+        <li>Toca <b>Confirmar y abrir WhatsApp</b>.</li>
+      </ol>
+
+      <div class="figuras figuras--2">
+        <figure>
+          <div class="marco"><img src="img/desktop-carrito.png" alt="Carrito con dos productos y resumen"></div>
+          <figcaption><b>Carrito.</b> A la izquierda, los productos con su cantidad; a la derecha, el resumen con total y los campos opcionales.</figcaption>
+        </figure>
+        <figure>
+          <div class="marco"><img src="img/desktop-revision.png" alt="Ventana Revisa tu pedido"></div>
+          <figcaption><b>Revisa tu pedido.</b> La ventana de confirmación permite volver atrás o confirmar y abrir WhatsApp.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Qué pasa al confirmar</h3>
+      <ol>
+        <li>El sistema valida precios y disponibilidad, y <b>guarda el pedido</b> con un código correlativo: <b>GO-000001</b>, <b>GO-000002</b>, etc.</li>
+        <li>Se abre WhatsApp con un mensaje que incluye el código, el detalle de los productos, las cantidades, el total en USD y la nota de la clienta.</li>
+        <li>La clienta solo debe pulsar <b>Enviar</b> en WhatsApp. Si el navegador bloqueó la ventana, la confirmación muestra un botón verde <b>Abrir WhatsApp</b> para reintentar.</li>
+        <li>El pedido queda en tu panel con estado <b>Pendiente</b>.</li>
+      </ol>
+
+      <figure style="max-width:640px;margin-left:auto;margin-right:auto">
+        <div class="marco"><img src="img/desktop-exito.png" alt="Confirmación con código GO-000006"></div>
+        <figcaption><b>¡Pedido registrado!</b> Aparece el código, el total y el botón para abrir WhatsApp si la ventana no se abrió sola.</figcaption>
+      </figure>
+
+      <div class="caja caja--wa">
+        <div class="caja__titulo">El mensaje que llega a tu WhatsApp</div>
+        <p>El texto lo arma la tienda automáticamente e incluye: código del pedido, nombre de la clienta (si lo escribió), lista de productos con cantidad y precio, total en dólares y nota. Tú solo responds desde el mismo chat para coordinar envío y pago.</p>
+      </div>
+    </section>
+
+    <!-- ============ 04 CUENTA ============ -->
+    <section class="seccion seccion--pagina" id="cuenta">
+      <div class="kicker"><span class="kicker__num">04</span> Mi cuenta</div>
+      <h2>Cuando tu clienta <em>se registra.</em></h2>
+      <p class="entrada">Crear cuenta es opcional y gratuito. Sirve para que la clienta conserve su carrito, sus favoritos y el historial de pedidos en cualquier dispositivo, y para que pueda pedir acceso al equipo si trabaja contigo.</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-cuenta.png" alt="Página Mi cuenta con las pestañas Ingresar y Crear cuenta"></div>
+        <figcaption><b>Mi cuenta.</b> Dos pestañas: «Ingresar» y «Crear cuenta». Si la clienta no tiene cuenta, puede comprar igual como invitada.</figcaption>
+      </figure>
+
+      <div class="doble">
+        <div class="tarjeta">
+          <h4>Crear cuenta</h4>
+          <p>La clienta entra a <b>Mi cuenta</b>, elige <b>Crear cuenta</b> y completa nombre, correo y contraseña. La cuenta se activa al instante y no necesita confirmar el correo.</p>
+          <p style="margin-bottom:0">Al registrarse ya es <b>Cliente</b> con estado <b>Aprobado</b>.</p>
+        </div>
+        <div class="tarjeta">
+          <h4>Dentro de su cuenta</h4>
+          <ul>
+            <li><b>Mis pedidos:</b> historial con código, estado y total.</li>
+            <li><b>Favoritos:</b> productos guardados con el corazón.</li>
+            <li><b>Mis datos:</b> nombre y teléfono de contacto; el correo es el de la cuenta y no se cambia desde allí.</li>
+            <li><b>¿Trabajas con nosotros?:</b> botón para <b>Solicitar acceso al panel</b> con un mensaje opcional.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="caja caja--tip">
+        <div class="caja__titulo">Si una clienta olvida su contraseña</div>
+        <p>La pantalla de ingreso no tiene recuperación automática. Por ahora, pídele que te escriba por WhatsApp: desde la consola de Supabase puedes restablecer su contraseña o enviarle un enlace de recuperación. No compartas capturas de la consola ni claves de acceso.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 PANEL ============ -->
+    <section class="seccion seccion--pagina" id="panel">
+      <div class="kicker"><span class="kicker__num">05</span> El panel</div>
+      <h2>Tu centro de <em>control.</em></h2>
+      <p class="entrada">El panel vive en <b>goskincarebeauty.vercel.app/admin.html</b>. Es privado: nadie sin cuenta autorizada puede verlo ni modificar la tienda. Funciona igual en computadora y en celular.</p>
+
+      <div class="figuras figuras--movil">
+        <figure>
+          <div class="marco"><img src="img/mobile-admin-login.png" alt="Ingreso al panel en celular"></div>
+          <figcaption><b>Ingreso en celular.</b> Correo y contraseña, igual que en escritorio.</figcaption>
+        </figure>
+        <figure>
+          <div class="marco"><img src="img/mobile-admin-inicio.png" alt="Inicio del panel en celular"></div>
+          <figcaption><b>Inicio en celular.</b> Las secciones se deslizan como pestañas en la parte superior.</figcaption>
+        </figure>
+        <figure>
+          <div class="marco"><img src="img/mobile-admin-productos.png" alt="Productos del panel en celular"></div>
+          <figcaption><b>Productos en celular.</b> Cada tarjeta permite editar o eliminar.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Cómo entrar</h3>
+      <ol>
+        <li>Escribe <code>goskincarebeauty.vercel.app/admin.html</code> en el navegador.</li>
+        <li>Ingresa tu correo (<b>goskincarebeautydev@gmail.com</b>) y tu contraseña.</li>
+        <li>Toca <b>Entrar al panel</b>. Verás la pantalla de <b>Inicio</b> con el resumen de tu tienda.</li>
+      </ol>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-login.png" alt="Pantalla de ingreso al panel"></div>
+        <figcaption><b>Acceso al panel.</b> Solo entran cuentas con rol Administradora o Superadministradora y estado Aprobado.</figcaption>
+      </figure>
+
+      <h3>La pantalla de Inicio</h3>
+      <p>Es tu tablero diario. Resume de un vistazo:</p>
+      <ul>
+        <li><b>Productos publicados:</b> cuántos están visibles y cuántos agotados.</li>
+        <li><b>Pedidos pendientes:</b> los que aún no marcas como confirmados, entregados o cancelados.</li>
+        <li><b>Categorías visibles:</b> cuántas hay y cuántos productos están sin categoría.</li>
+        <li><b>Solicitudes de acceso:</b> personas que piden entrar al panel.</li>
+        <li><b>Últimos pedidos:</b> los cinco más recientes, con un clic para ir a Pedidos.</li>
+        <li><b>Atajos:</b> accesos directos a las tareas más frecuentes: cargar un producto, revisar pedidos, ordenar categorías, editar textos y aprobar solicitudes.</li>
+      </ul>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-inicio.png" alt="Pantalla de Inicio del panel"></div>
+        <figcaption><b>Inicio del panel.</b> El menú lateral agrupa Productos, Categorías, Pedidos, Ajustes y Equipo. El número dorado indica elementos que requieren tu atención.</figcaption>
+      </figure>
+
+      <p>En computadora, el menú está siempre a la izquierda. En el celular se convierte en una fila de pestañas deslizable; arriba a la derecha tienes los botones para <b>ver la tienda</b> y <b>cerrar sesión</b>.</p>
+    </section>
+
+    <!-- ============ 06 PRODUCTOS ============ -->
+    <section class="seccion seccion--pagina" id="productos">
+      <div class="kicker"><span class="kicker__num">06</span> Productos</div>
+      <h2>Crear, editar y <em>publicar.</em></h2>
+      <p class="entrada">Aquí vive todo tu catálogo. Puedes tener hasta 30–50 productos publicados sin ningún problema; lo importante es que cada ficha tenga buen nombre, precio correcto y al menos una foto.</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-productos.png" alt="Listado de productos en el panel"></div>
+        <figcaption><b>Productos.</b> Arriba: buscador, filtro por categoría y botón «Nuevo producto». En cada fila puedes activar «Visible en la tienda», «Disponible» y «Destacado» sin abrir la ficha, además de editar o eliminar.</figcaption>
+      </figure>
+
+      <h3>Los tres interruptores</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Interruptor</th><th>Qué hace</th><th>Cuándo usarlo</th></tr></thead>
+          <tbody>
+            <tr><td><b>Visible en la tienda</b></td><td>Si está apagado, el producto no aparece en el catálogo ni en la portada.</td><td>Para productos que aún no quieres mostrar o que descontinuaste.</td></tr>
+            <tr><td><b>Disponible</b></td><td>Si está apagado, el producto se muestra con la etiqueta «Agotado» y no se puede añadir al carrito.</td><td>Cuando se agota temporalmente y luego volverá.</td></tr>
+            <tr><td><b>Destacado</b></td><td>Lo promueve a la sección de destacados de la portada.</td><td>Para tus estrellas o novedades. No marques demasiados a la vez.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Los cambios de estos interruptores se aplican al instante en la tienda.</p>
+
+      <h3>Crear un producto nuevo</h3>
+      <ol>
+        <li>Entra a <b>Productos</b> y toca <b>Nuevo producto</b> (arriba a la derecha).</li>
+        <li>Completa la ficha. Los campos con <b>*</b> son obligatorios: nombre, enlace (slug) y precio en USD. El enlace se arma solo con el nombre, pero puedes ajustarlo antes de guardar.</li>
+        <li>En <b>Fotos del producto</b>, sube las imágenes o agrega una por URL. La primera foto será la portada; usa las flechas para reordenar y el basurero para quitar.</li>
+        <li>Revisa los interruptores de <b>Publicación</b>: visible, disponible y destacado.</li>
+        <li>Toca <b>Guardar producto</b>.</li>
+      </ol>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-producto-form.png" alt="Formulario de edición de producto"></div>
+        <figcaption><b>Editar producto.</b> Nombre, marca, enlace, categoría, precio, presentación, orden, resumen y descripción. Más abajo están la ficha técnica, las fotos y los interruptores de publicación.</figcaption>
+      </figure>
+
+      <h4>Qué significa cada campo</h4>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Campo</th><th>Para qué sirve</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nombre del producto *</b></td><td>El título que verá la clienta. Ej.: «Sérum Vitamina C 15%».</td></tr>
+            <tr><td><b>Marca</b></td><td>La marca del producto. Se muestra en la ficha y en las tarjetas.</td></tr>
+            <tr><td><b>Enlace (slug) *</b></td><td>La parte final de la dirección del producto. Solo minúsculas, números y guiones. Si lo cambias, el enlace anterior deja de funcionar.</td></tr>
+            <tr><td><b>Categoría</b></td><td>A qué filtro pertenece. Si queda vacío, el producto igual se muestra en el catálogo pero no en filtros ni portada.</td></tr>
+            <tr><td><b>Precio (USD) *</b></td><td>Solo números, con punto decimal. Ej.: 48 o 48.50.</td></tr>
+            <tr><td><b>Tamaño o presentación</b></td><td>Ej.: «50 ml», «60 toallitas». Se muestra junto al precio.</td></tr>
+            <tr><td><b>Orden en el catálogo</b></td><td>El número menor aparece primero (por ejemplo, 1 antes que 2).</td></tr>
+            <tr><td><b>Resumen corto</b></td><td>Una o dos frases que explican qué hace y para quién es. Sale en tarjetas y ficha.</td></tr>
+            <tr><td><b>Descripción completa</b></td><td>Beneficios, textura, resultados esperados.</td></tr>
+            <tr><td><b>Activos principales</b></td><td>Ej.: «Vitamina C 15%, ácido hialurónico».</td></tr>
+            <tr><td><b>Tipo de piel</b></td><td>Ej.: «Todo tipo de piel», «Grasa», «Seca».</td></tr>
+            <tr><td><b>Modo de uso</b></td><td>Ej.: «Mañana, sobre piel limpia».</td></tr>
+            <tr><td><b>Origen</b></td><td>Ej.: «Francia», «Corea del Sur».</td></tr>
+            <tr><td><b>Preocupaciones que atiende</b></td><td>Etiquetas separadas por comas. Ej.: «Manchas, opacidad, líneas finas».</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caja caja--tip">
+        <div class="caja__titulo">Consejos para las fotos</div>
+        <ul>
+          <li>Usa fotos <b>verticales en proporción 4:5</b> (por ejemplo 1000 × 1250 px). Es el formato con el que se ven mejor en las tarjetas.</li>
+          <li>La <b>primera foto</b> es la portada: elige la más clara y atractiva.</li>
+          <li>Puedes subir varias imágenes por producto. Arrastra o usa las flechas para ordenarlas.</li>
+          <li>Las imágenes se guardan en tu almacenamiento de Supabase. Si una foto pesa más de 25 MB, redúcela antes de subirla.</li>
+          <li>Si no cargas fotos, se muestra una imagen de reemplazo sobria con el nombre del producto.</li>
+        </ul>
+      </div>
+
+      <h3>Editar o eliminar</h3>
+      <ul>
+        <li><b>Editar:</b> toca el botón con el lápiz en la fila del producto, cambia lo que necesites y pulsa <b>Guardar cambios</b>. Los cambios se reflejan apenas guardas.</li>
+        <li><b>Eliminar:</b> toca el basurero. El sistema pide confirmación. Esta acción borra la ficha y sus fotos del catálogo y no se puede deshacer; si solo quieres ocultarlo temporalmente, apaga <b>Visible en la tienda</b>.</li>
+        <li>Si cambias el nombre de un producto, revisa que el <b>slug</b> siga siendo el que quieres: una vez que compartas un enlace, conviene no cambiarlo.</li>
+      </ul>
+    </section>
+
+    <!-- ============ 07 CATEGORÍAS ============ -->
+    <section class="seccion seccion--pagina" id="categorias">
+      <div class="kicker"><span class="kicker__num">07</span> Categorías</div>
+      <h2>Ordenar el <em>catálogo.</em></h2>
+      <p class="entrada">Las categorías agrupan los productos por tipo de cuidado o necesidad. Son los filtros que la clienta ve en el catálogo y las tarjetas de la portada.</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-categorias.png" alt="Sección Categorías del panel"></div>
+        <figcaption><b>Categorías.</b> Cada tarjeta muestra cuántos productos tiene, su enlace, su orden y el interruptor «Visible en la tienda».</figcaption>
+      </figure>
+
+      <h3>Cómo trabajarlas</h3>
+      <ul>
+        <li><b>Nueva categoría:</b> pulsa el botón <b>Nueva categoría</b>, escribe el nombre, revisa el enlace que se sugiere, añade una descripción breve y define el orden.</li>
+        <li><b>Editar:</b> con el lápiz cambias nombre, enlace, descripción u orden.</li>
+        <li><b>Visible en la tienda:</b> si la apagas, la categoría desaparece de los filtros y de la portada, pero sus productos siguen publicados en el catálogo.</li>
+        <li><b>Eliminar:</b> solo es posible si la categoría no tiene productos asignados. Si los tiene, primero muévelos a otra categoría o déjalos sin categoría editando cada producto.</li>
+      </ul>
+
+      <p>Las categorías de ejemplo (Limpieza, Tratamiento, Hidratación, Protección Solar, Maquillaje, Antiedad) son tuyas: puedes renombrarlas, reordenarlas o cambiarlas por las que mejor describan tu surtido real.</p>
+    </section>
+
+    <!-- ============ 08 PEDIDOS ============ -->
+    <section class="seccion seccion--pagina" id="pedidos">
+      <div class="kicker"><span class="kicker__num">08</span> Pedidos</div>
+      <h2>Preparar, despachar <em>y cerrar.</em></h2>
+      <p class="entrada">Cada vez que una clienta confirma su carrito, el pedido aparece aquí con su código GO. Esta sección es tu bandeja de trabajo diaria.</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-pedidos.png" alt="Sección Pedidos del panel con un pedido pendiente"></div>
+        <figcaption><b>Pedidos.</b> Cada tarjeta muestra código, estado, fecha, productos con precios, total, datos de contacto y nota de la clienta. Debajo, el selector de estado y «Guardar estado».</figcaption>
+      </figure>
+
+      <h3>Qué contiene cada pedido</h3>
+      <ul>
+        <li><b>Código:</b> GO-000001, GO-000002… sirve para hablar con la clienta y para buscarlo.</li>
+        <li><b>Estado:</b> Pendiente, Confirmado, Entregado o Cancelado.</li>
+        <li><b>Productos:</b> nombre, presentación, cantidad y precio congelados al momento de la compra.</li>
+        <li><b>Total en USD.</b></li>
+        <li><b>Datos de contacto:</b> nombre y teléfono si la clienta los dejó (o si tiene cuenta).</li>
+        <li><b>Nota:</b> el mensaje opcional que escribió al revisar su pedido.</li>
+      </ul>
+
+      <h3>El ciclo de un pedido</h3>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Estado</th><th>Cuándo usarlo</th></tr></thead>
+          <tbody>
+            <tr><td><b>Pendiente</b></td><td>El pedido acaba de llegar y aún no lo has atendido. Aparece con el contador dorado en el menú.</td></tr>
+            <tr><td><b>Confirmado</b></td><td>Ya conversaste con la clienta, acordaron envío y pago, y el pedido está en preparación.</td></tr>
+            <tr><td><b>Entregado</b></td><td>El pedido ya llegó a manos de la clienta.</td></tr>
+            <tr><td><b>Cancelado</b></td><td>La clienta desistió o no se pudo completar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cómo atender un pedido</h3>
+      <ol>
+        <li>Revisa las tarjetas con estado <b>Pendiente</b>, o búscalas por código, clienta, teléfono o producto en el buscador.</li>
+        <li>Pulsa <b>Escribir al cliente</b> para abrir WhatsApp con el mensaje ya redactado (código y resumen del pedido). Si el pedido tiene teléfono guardado, se usa ese número.</li>
+        <li>Coordina envío y pago por el chat.</li>
+        <li>Al terminar, elige el nuevo estado en el selector y pulsa <b>Guardar estado</b>.</li>
+        <li>Cuando entregues, cámbialo a <b>Entregado</b> para que deje de contar como pendiente.</li>
+      </ol>
+
+      <div class="caja caja--wa">
+        <div class="caja__titulo">Lo que el panel no hace</div>
+        <p>El panel no cobra ni procesa pagos, tampoco imprime etiquetas de envío. Registra el pedido, te avisa, guarda el historial y te da el chat listo. El cobro y la logística se acuerdan directamente con la clienta por WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- ============ 09 AJUSTES ============ -->
+    <section class="seccion seccion--pagina" id="ajustes">
+      <div class="kicker"><span class="kicker__num">09</span> Ajustes</div>
+      <h2>Contacto y textos <em>de portada.</em></h2>
+      <p class="entrada">Aquí defines cómo te contactan y qué mensaje recibe quien entra por primera vez. Los cambios se ven al instante en el panel y en la tienda (si la tienes abierta en otra pestaña, recárgala).</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-ajustes.png" alt="Sección Ajustes del panel"></div>
+        <figcaption><b>Ajustes.</b> Contacto y redes, portada, cintillo superior y textos de envío. Al final de la página está el botón «Guardar ajustes».</figcaption>
+      </figure>
+
+      <h3>Contacto y redes</h3>
+      <ul>
+        <li><b>WhatsApp de la tienda *:</b> número completo solo con dígitos, incluyendo código de país. Por ejemplo, <b>584121084502</b>. Es el número que se abre en todos los botones de WhatsApp.</li>
+        <li><b>Correo de contacto:</b> opcional. Si lo dejas vacío, no se muestra en el pie de página.</li>
+        <li><b>Usuario de Instagram *:</b> sin la arroba. Ej.: <b>skincarebeautygoma</b>.</li>
+        <li><b>Enlace de Instagram *:</b> si lo dejas vacío, se arma solo con el usuario.</li>
+      </ul>
+
+      <h3>Portada</h3>
+      <ul>
+        <li><b>Etiqueta superior *:</b> la frase pequeña sobre el título. Por defecto: «Dermatológicamente aprobado».</li>
+        <li><b>Titular principal *:</b> el título grande. Si incluyes una coma, la frase después de la coma se muestra en cursiva dorada y en un segundo renglón. Ej.: «Cuidado de la piel, sin ruido.»</li>
+        <li><b>Bajada del titular *:</b> una o dos frases que explican tu propuesta.</li>
+      </ul>
+
+      <h3>Cintillo y envíos</h3>
+      <ul>
+        <li><b>Texto del cintillo superior *:</b> la cinta oscura de arriba. Separa cada frase con «·» o «|».</li>
+        <li><b>Mensaje de envíos y pagos *:</b> aparece en la ficha de cada producto, en el carrito y en el pie. Debe dejar claro que el envío y el pago se coordinan por WhatsApp.</li>
+      </ul>
+
+      <p>Si te arrepientes antes de guardar, pulsa <b>Descartar cambios</b>. Cuando termines, pulsa <b>Guardar ajustes</b> y espera el aviso de confirmación.</p>
+    </section>
+
+    <!-- ============ 10 EQUIPO ============ -->
+    <section class="seccion seccion--pagina" id="equipo">
+      <div class="kicker"><span class="kicker__num">10</span> Equipo</div>
+      <h2>Solicitudes, roles <em>y accesos.</em></h2>
+      <p class="entrada">Esta sección es exclusiva de la Superadministradora. Desde aquí apruebas a quién puede entrar al panel y controlas el rol y el estado de todas las cuentas registradas.</p>
+
+      <figure>
+        <div class="marco"><img src="img/desktop-admin-equipo.png" alt="Sección Equipo del panel"></div>
+        <figcaption><b>Equipo.</b> Arriba, solicitudes de acceso; abajo, todas las cuentas registradas con su rol y estado. Tu propia cuenta aparece como «Tu cuenta» y no se puede modificar desde esta pantalla.</figcaption>
+      </figure>
+
+      <h3>Solicitudes de acceso</h3>
+      <p>Cuando una clienta inicia sesión en <b>Mi cuenta</b>, abre <b>¿Trabajas con nosotros?</b> y pulsa <b>Solicitar acceso al panel</b>, su solicitud llega aquí y aparece un aviso en Inicio.</p>
+      <ul>
+        <li><b>Aprobar:</b> la cuenta pasa a ser <b>Administradora</b> con estado <b>Aprobado</b> y puede entrar al panel.</li>
+        <li><b>Rechazar:</b> la solicitud se cierra y la persona sigue siendo clienta. Puede volver a solicitar más adelante.</li>
+      </ul>
+      <p>Cada solicitud incluye el correo y el mensaje opcional con el que la persona explica por qué necesita acceso.</p>
+
+      <h3>Usuarios registrados</h3>
+      <ul>
+        <li><b>Rol:</b> Cliente, Administradora o Superadministradora.</li>
+        <li><b>Estado:</b> Pendiente, Aprobado o Bloqueado. Una cuenta bloqueada no puede entrar al panel ni solicitar acceso; si es clienta, no puede usar su cuenta.</li>
+        <li>Cambia el rol o el estado en los selectores y pulsa <b>Guardar</b> en la fila de esa persona.</li>
+        <li>No puedes cambiar tu propio rol ni bloquearte a ti misma; así siempre queda una Superadministradora activa.</li>
+      </ul>
+
+      <div class="caja caja--tip">
+        <div class="caja__titulo">Cuántas administradoras conviene tener</div>
+        <p>Una o dos personas de confianza es lo ideal. Si alguien deja de trabajar contigo, cámbiale el estado a <b>Bloqueado</b> en lugar de eliminar la cuenta: así conservas el historial de pedidos y la persona pierde el acceso de inmediato.</p>
+      </div>
+    </section>
+
+    <!-- ============ 11 ROLES ============ -->
+    <section class="seccion seccion--pagina" id="roles">
+      <div class="kicker"><span class="kicker__num">11</span> Permisos</div>
+      <h2>Quién puede hacer <em>qué.</em></h2>
+      <p class="entrada">El sistema tiene tres roles y tres estados de cuenta. Así se protege tu tienda y tu información.</p>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Rol</th><th>Qué puede hacer</th><th>Dónde entra</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cliente</b></td><td>Comprar como invitada o con cuenta, guardar favoritos, ver su historial y pedir acceso al panel.<br><span style="color:var(--gris);font-size:.86em">Por defecto: estado Aprobado.</span></td><td>La tienda y Mi cuenta</td></tr>
+            <tr><td><b>Administradora</b></td><td>Productos, categorías, pedidos y ajustes.<br><span style="color:var(--gris);font-size:.86em">Entra al panel solo con estado Aprobado.</span></td><td>El panel, sin la sección Equipo</td></tr>
+            <tr><td><b>Superadministradora</b></td><td>Todo lo anterior más Equipo: aprobar o rechazar solicitudes, cambiar roles y bloquear cuentas.</td><td>El panel completo</td></tr>
+            <tr><td><b>Invitado / invitada</b></td><td>Armar carrito y concretar pedidos sin registrarse.</td><td>Solo la tienda</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caja">
+        <div class="caja__titulo">Estados de una cuenta</div>
+        <ul>
+          <li><b>Aprobado:</b> puede usar las funciones de su rol.</li>
+          <li><b>Pendiente:</b> el acceso todavía no se autoriza.</li>
+          <li><b>Bloqueado:</b> no puede ingresar ni usar su cuenta.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 12 PREGUNTAS ============ -->
+    <section class="seccion seccion--pagina" id="preguntas">
+      <div class="kicker"><span class="kicker__num">12</span> Preguntas frecuentes</div>
+      <h2>Dudas <em>habituales.</em></h2>
+
+      <h4>¿Necesito crear una cuenta para comprar?</h4>
+      <p>No. Cualquier persona puede armar su carrito y confirmar el pedido como invitada. La cuenta es opcional y sirve para conservar favoritos, carrito e historial.</p>
+
+      <h4>¿La tienda cobra en línea?</h4>
+      <p>No. Los precios se muestran en dólares (USD), pero el pago y el envío se coordinan directamente por WhatsApp entre la tienda y la clienta.</p>
+
+      <h4>¿Qué pasa si la ventana de WhatsApp no se abre?</h4>
+      <p>La confirmación del pedido muestra un botón verde <b>Abrir WhatsApp</b>. El pedido ya quedó guardado en el panel, así que también puedes escribirle a la clienta desde <b>Pedidos → Escribir al cliente</b>.</p>
+
+      <h4>Cambié el precio o marqué un producto agotado. ¿Se actualiza la tienda?</h4>
+      <p>Sí. La tienda lee siempre los datos más recientes. Si tienes la tienda abierta en otra pestaña, recárgala para ver los cambios. Los pedidos ya guardados conservan los precios del momento de la compra.</p>
+
+      <h4>¿Puedo ocultar un producto sin eliminarlo?</h4>
+      <p>Sí. Apaga el interruptor <b>Visible en la tienda</b> en la lista de Productos. Desaparece de la tienda, pero lo conservas en el panel para cuando quieras volver a publicarlo.</p>
+
+      <h4>Olvidé mi contraseña del panel, ¿qué hago?</h4>
+      <p>La pantalla de ingreso no tiene recuperación automática. Pide apoyo al administrador técnico del sitio para restablecerla desde la consola de Supabase. Si tienes una sesión abierta en otro dispositivo, puedes seguir usándola mientras tanto.</p>
+
+      <h4>¿Puedo cambiar el número de WhatsApp, el Instagram o los textos de portada?</h4>
+      <p>Sí, desde <b>Ajustes</b>. Recuerda guardar y recargar la tienda si la tienes abierta.</p>
+
+      <h4>¿Puedo usar un dominio propio, como goskincarebeauty.com?</h4>
+      <p>Sí. El sitio está alojado en Vercel y desde el panel de Vercel se puede conectar un dominio comprado aparte. Solo hay que actualizar el DNS que indique Vercel; no se toca el código.</p>
+
+      <h4>¿Dónde están las fotos y los datos?</h4>
+      <p>En Supabase, un servicio de base de datos y almacenamiento en la nube. Las fotos se guardan en un espacio privado de escritura pública de lectura: se ven en la tienda a través de enlaces seguros.</p>
+
+      <div class="caja caja--aviso">
+        <div class="caja__titulo">Mantenimiento importante</div>
+        <p>El plan gratuito de Supabase <b>pausa el proyecto después de unos 7 días sin actividad</b>. Si notas que la tienda no carga datos o el panel no inicia sesión, entra al panel de Supabase al menos una vez por semana para mantenerlo activo. Si se pausó, se reactiva desde el mismo panel con el botón <b>Restore project</b>.</p>
+      </div>
+
+      <h4>¿Y si algo se ve raro después de un cambio?</h4>
+      <p>Primero recarga la página. Si el problema sigue, no borres ni cambies datos a ciegas: escribe al soporte técnico con una captura de pantalla y el código del pedido o el nombre del producto.</p>
+
+      <div class="cierre">
+        <div>
+          <h2>Míralo <em>en video.</em></h2>
+          <p>Grabamos un recorrido guiado por la tienda y el panel, con narración en español, para que veas el flujo completo en unos cinco minutos.</p>
+        </div>
+        <div>
+          <a class="btn" href="video/guia-cliente.mp4">▶ Ver video tutorial</a>
+          <small>Archivo MP4 · 1280 × 720 · también en <code>docs/guia-cliente/video/</code></small>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="pie">
+    <b>GO Skin Care &amp; Beauty</b>
+    <span>Guía de uso · Tienda y panel · Diciembre 2026</span>
+    <span>goskincarebeauty.vercel.app</span>
+  </footer>
+</main>
+</body>
+</html>
