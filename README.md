@@ -32,7 +32,10 @@ CATALOGO-GOSKINCAREANDBEAUTY/
 - Proyecto Supabase: `glqyfgbgsecxxyttsgdu` (la URL y la clave publishable viven en `assets/js/config.js`).
 - Bucket de Storage: `product-images` (público).
 - `mailer_autoconfirm: true` y proveedor `email` activo.
-- Redirect URL de recuperación de contraseña: `https://goskincarebeauty.vercel.app/cuenta.html` (agregar en Authentication → URL Configuration).
+- **URL Configuration** (Authentication → URL Configuration), obligatorio para recuperar contraseña:
+  - Site URL: `https://goskincarebeauty.vercel.app`
+  - Redirect URLs: `https://goskincarebeauty.vercel.app/**` (y el dominio propio cuando exista; en local, `http://localhost:3000/**`).
+  - La web envía siempre `redirectTo` con el dominio actual; si el dominio no está en Redirect URLs, Supabase usa el Site URL. Si el Site URL quedara en `http://localhost:3000`, el enlace del correo se queda cargando y no abre.
 - El catálogo se administra desde `/admin.html`. El superadmin actual es `goskincarebeautydev@gmail.com`.
 
 ## Panel administrativo

@@ -455,10 +455,9 @@
   };
 
   api.solicitarRecuperacion = async function (email) {
-    const opciones = {};
-    if (window.location.hostname.toLowerCase() === "goskincarebeauty.vercel.app") {
-      opciones.redirectTo = window.location.origin + "/cuenta.html";
-    }
+    // El enlace vuelve siempre al dominio actual (producción, dominio propio o local).
+    // Supabase solo respeta este redirect si el dominio está en Redirect URLs.
+    const opciones = { redirectTo: window.location.origin + "/cuenta.html" };
     const { error } = await GO.db.auth.resetPasswordForEmail(email.trim(), opciones);
     if (error) throw error;
   };
@@ -501,7 +500,7 @@
     if (/invalid login credentials/i.test(m)) return "Correo o contraseña incorrectos. Revisa los datos e intenta de nuevo.";
     if (/email not confirmed/i.test(m)) return "Tu correo todavía no está confirmado. Revisa tu bandeja de entrada o escríbenos por WhatsApp.";
     if (/user already registered/i.test(m)) return "Ya existe una cuenta con este correo. Prueba iniciar sesión.";
-    if (/password should be at least/i.test(m)) return "La contraseña debe tener al menos 6 caracteres.";
+    if (/password should be at least/i.test(m)) return "La contraseña debe tener al menos 8 caracteres.";
     if (/unable to validate email/i.test(m)) return "Revisa que el correo esté bien escrito.";
     if (/for security purposes/i.test(m)) return "Espera unos segundos antes de volver a intentarlo.";
     if (/signups not allowed/i.test(m)) return "El registro está desactivado por el momento. Escríbenos por WhatsApp.";
