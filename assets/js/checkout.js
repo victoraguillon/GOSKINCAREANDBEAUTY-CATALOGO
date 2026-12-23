@@ -90,7 +90,7 @@
           '<button type="submit" class="btn btn--wa btn--bloque" data-confirmar-pedido>' + GO.icono("wa") + " Confirmar y abrir WhatsApp</button>" +
           '<button type="button" class="btn btn--fantasma btn--bloque" data-cerrar-revision>Seguir revisando</button>' +
         "</div>" +
-        '<p class="revision__aviso">Guardaremos tu pedido antes de abrir WhatsApp. El envío y el pago se coordinan por ese medio.</p>' +
+        '<p class="revision__aviso">Guardaremos tu pedido antes de abrir WhatsApp. El envío y el pago se coordinan por ese medio. Al confirmar aceptas los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a>.</p>' +
       "</form>";
 
     const caja = GO.modal.abrir(html);

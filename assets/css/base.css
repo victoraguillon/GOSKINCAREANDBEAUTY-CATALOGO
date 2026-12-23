@@ -687,6 +687,24 @@ h1 em, h2 em, h3 em, .serif em {
   color: rgba(234, 222, 203, 0.55);
 }
 
+.pie__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+
+.pie__enlaces a {
+  color: inherit;
+  border-bottom: 1px solid rgba(234, 222, 203, 0.28);
+  transition: color var(--trans), border-color var(--trans);
+}
+
+.pie__enlaces a:hover,
+.pie__enlaces a:focus-visible {
+  color: #f6ecdc;
+  border-bottom-color: currentColor;
+}
+
 /* ---------- Botón flotante de WhatsApp ---------- */
 
 .wa-flotante {

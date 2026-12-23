@@ -396,6 +396,10 @@
           "</div>" +
           '<div class="pie__legal">' +
             "<span>© " + anio + " GO Skin Care &amp; Beauty. Todos los derechos reservados.</span>" +
+            '<nav class="pie__enlaces" aria-label="Información legal">' +
+              '<a href="terminos.html">Términos y condiciones</a>' +
+              '<a href="privacidad.html">Política de privacidad</a>' +
+            "</nav>" +
             "<span>Precios en USD · Envío y pago coordinados por WhatsApp</span>" +
           "</div>" +
         "</div>" +

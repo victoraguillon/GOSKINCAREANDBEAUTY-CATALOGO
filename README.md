@@ -18,6 +18,8 @@ CATALOGO-GOSKINCAREANDBEAUTY/
 ├── carrito.html      # Carrito y confirmación de pedido
 ├── cuenta.html       # Ingreso, registro, recuperación de contraseña y cuenta
 ├── admin.html        # Panel administrativo
+├── terminos.html      # Términos y condiciones
+├── privacidad.html    # Política de privacidad
 ├── 404.html          # Página no encontrada
 ├── robots.txt / sitemap.xml
 ├── vercel.json       # Cabeceras de seguridad

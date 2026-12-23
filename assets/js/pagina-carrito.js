@@ -80,7 +80,7 @@
       '<div class="campo"><label for="nombre-pedido">Tu nombre (opcional)</label><input id="nombre-pedido" name="nombre" maxlength="120" autocomplete="name" placeholder="Ej. María Pérez" value="' + GO.esc(nombre) + '"></div>' +
       '<div class="campo"><label for="nota-pedido">Nota para el equipo (opcional)</label><textarea id="nota-pedido" name="nota" maxlength="500" placeholder="Ej. Prefiero coordinar la entrega por la tarde.">' + GO.esc(nota) + "</textarea></div>" +
       '<button type="button" class="btn btn--wa btn--bloque" data-revisar-pedido' + (hayProblema || !disponibles.length ? " disabled" : "") + ">" + GO.icono("wa") + " Concretar pedido</button>" +
-      '<p class="resumen__nota">Antes de abrir WhatsApp vas a poder revisar tu pedido. Ahí mismo coordinamos el envío y el pago. Precios en USD.</p>'
+      '<p class="resumen__nota">Antes de abrir WhatsApp vas a poder revisar tu pedido. Ahí mismo coordinamos el envío y el pago. Precios en USD. Al confirmar aceptas los <a href="terminos.html">Términos y condiciones</a> y la <a href="privacidad.html">Política de privacidad</a>.</p>'
     );
   }
 
