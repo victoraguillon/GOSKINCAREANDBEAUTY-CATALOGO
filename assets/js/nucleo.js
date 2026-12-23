@@ -539,6 +539,12 @@
     }
   }, true);
 
+  // Botones "Reintentar" generados por JS (sin manejadores inline, compatibles con CSP).
+  document.addEventListener("click", (e) => {
+    const boton = e.target && e.target.closest ? e.target.closest("[data-reintentar]") : null;
+    if (boton) window.location.reload();
+  });
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciarNucleo);
   else iniciarNucleo();
 })();

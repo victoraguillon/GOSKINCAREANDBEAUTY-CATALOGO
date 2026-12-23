@@ -21,8 +21,8 @@ CATALOGO-GOSKINCAREANDBEAUTY/
 ├── terminos.html      # Términos y condiciones
 ├── privacidad.html    # Política de privacidad
 ├── 404.html          # Página no encontrada
-├── robots.txt / sitemap.xml
-├── vercel.json       # Cabeceras de seguridad
+├── api/              # Funciones Vercel: sitemap.xml y robots.txt dinámicos
+├── vercel.json       # Cabeceras de seguridad, CSP y rewrites
 ├── assets/           # CSS, JS, fuentes vendorizadas e imágenes
 └── docs/guia-cliente # Guía de uso breve (HTML + PDF)
 ```
@@ -49,6 +49,25 @@ update public.perfiles set rol = 'superadmin', estado = 'aprobado' where email =
 ## Pedidos
 
 Los pedidos se guardan en Supabase con código `GO-000123` antes de abrir WhatsApp. El envío y el pago se coordinan por WhatsApp con el número configurado en Ajustes.
+
+`crear_pedido` valida precios y disponibilidad en el servidor y aplica un límite anti-abuso: máximo 8 intentos de pedido cada 10 minutos por usuario/IP (tabla interna `intentos_pedido`, solo accesible desde la función).
+
+## Seguridad
+
+- En el repositorio solo vive la **clave publishable** de Supabase (diseñada para el frontend). La `service_role` y los tokens nunca se guardan en git; `.env.local` y `.vercel/` están ignorados.
+- RLS activo en todas las tablas. `perfiles` solo permite editar `nombre` y `telefono`; `rol` y `estado` están bloqueados a nivel de columna.
+- Las funciones administrativas (`resolver_solicitud_admin`, `admin_actualizar_usuario`) verifican `es_superadmin()` en el servidor.
+- Cabeceras en `vercel.json`: CSP (`script-src 'self'`, sin scripts inline), HSTS, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y `noindex` en admin/cuenta/carrito.
+- Contraseñas de mínimo 8 caracteres.
+- Pendiente recomendado: activar verificación de correo cuando haya SMTP propio y añadir captcha si llega spam de pedidos.
+
+## SEO y Google
+
+- `assets/js/seo.js` genera canonical, Open Graph, Twitter Card y datos estructurados (tienda, sitio, producto, migas) usando **el dominio desde el que se visita el sitio**: funciona igual en `goskincarebeauty.vercel.app`, en cualquier alias de Vercel o en un dominio propio.
+- `/sitemap.xml` y `/robots.txt` son dinámicos (`api/sitemap.js`, `api/robots.js`): anuncian el dominio actual e incluyen todos los productos visibles con sus fotos.
+- `producto.html?slug=...` actualiza título, descripción, canonical y JSON-LD `Product` (precio USD, disponibilidad). Si el producto no existe se marca `noindex`.
+- Para aparecer en Google: abrir [Google Search Console](https://search.google.com/search-console), añadir la propiedad del dominio que se use (verificación por DNS o etiqueta HTML) y enviar `https://<dominio>/sitemap.xml`. Google indexa solo, pero la consola acelera y avisa errores.
+- `admin.html`, `cuenta.html` y `carrito.html` llevan `noindex` y `Disallow` en robots.
 
 ## Desplegar en Vercel
 

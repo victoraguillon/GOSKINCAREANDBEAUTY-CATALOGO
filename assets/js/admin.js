@@ -62,7 +62,7 @@
     if (/invalid login credentials/i.test(m)) return "Correo o contraseña incorrectos. Revisa los datos e intenta de nuevo.";
     if (/email not confirmed/i.test(m)) return "Tu correo todavía no está confirmado. Confírmalo desde el enlace del mail o escríbenos por WhatsApp.";
     if (/user already registered/i.test(m)) return "Ya existe una cuenta con este correo. Prueba iniciar sesión.";
-    if (/password should be at least/i.test(m)) return "La contraseña debe tener al menos 6 caracteres.";
+    if (/password should be at least/i.test(m)) return "La contraseña debe tener al menos 8 caracteres.";
     if (/unable to validate email/i.test(m)) return "Revisa que el correo esté bien escrito.";
     if (/for security purposes/i.test(m)) return "Espera unos segundos antes de volver a intentarlo.";
     return GO.errorMsg(error);

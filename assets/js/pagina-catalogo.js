@@ -212,7 +212,7 @@
           '<div class="vacio" style="grid-column:1/-1"><div class="vacio__icono">' + GO.icono("alerta") + "</div>" +
           '<h3 class="vacio__titulo">No pudimos cargar el catálogo</h3>' +
           '<p class="vacio__texto">Revisa tu conexión e intenta de nuevo.</p>' +
-          '<button type="button" class="btn btn--oscuro" onclick="window.location.reload()">Reintentar</button></div>';
+          '<button type="button" class="btn btn--oscuro" data-reintentar>Reintentar</button></div>';
       }
     }
     GO.observarRevelar(document);

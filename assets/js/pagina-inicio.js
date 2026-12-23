@@ -95,7 +95,7 @@
           '<div class="vacio" style="grid-column:1/-1"><div class="vacio__icono">' + GO.icono("alerta") + "</div>" +
           '<h3 class="vacio__titulo">No pudimos cargar los productos</h3>' +
           '<p class="vacio__texto">Revisa tu conexión e intenta de nuevo. Si sigue igual, escríbenos por WhatsApp y te ayudamos.</p>' +
-          '<button type="button" class="btn btn--oscuro" onclick="window.location.reload()">Reintentar</button></div>';
+          '<button type="button" class="btn btn--oscuro" data-reintentar>Reintentar</button></div>';
       }
     }
     GO.observarRevelar(document);

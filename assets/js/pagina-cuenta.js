@@ -143,7 +143,7 @@
         const email = fRegistrar.querySelector('[name="email"]').value.trim();
         const password = fRegistrar.querySelector('[name="password"]').value;
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { avisoAcceso("Revisa que el correo esté bien escrito.", "error"); return; }
-        if (password.length < 6) { avisoAcceso("La contraseña debe tener al menos 6 caracteres.", "error"); return; }
+        if (password.length < 8) { avisoAcceso("La contraseña debe tener al menos 8 caracteres.", "error"); return; }
         const boton = fRegistrar.querySelector('button[type="submit"]');
         boton.disabled = true;
         boton.setAttribute("aria-busy", "true");
@@ -215,7 +215,7 @@
         avisoAcceso("");
         const clave = fNueva.querySelector('[name="password"]').value;
         const clave2 = fNueva.querySelector('[name="password2"]').value;
-        if (clave.length < 6) { avisoAcceso("La contraseña debe tener al menos 6 caracteres.", "error"); return; }
+        if (clave.length < 8) { avisoAcceso("La contraseña debe tener al menos 8 caracteres.", "error"); return; }
         if (clave !== clave2) { avisoAcceso("Las dos contraseñas no coinciden. Escríbelas de nuevo.", "error"); return; }
         const boton = fNueva.querySelector('button[type="submit"]');
         boton.disabled = true;

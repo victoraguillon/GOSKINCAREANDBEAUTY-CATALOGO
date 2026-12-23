@@ -14,6 +14,8 @@
   }
 
   function mostrarNoEncontrado(contenedor) {
+    if (GO.seo) GO.seo.noindex();
+    document.title = "Producto no encontrado | GO Skin Care & Beauty";
     contenedor.innerHTML =
       '<div class="vacio vacio--pagina">' +
         '<div class="vacio__icono">' + GO.icono("bolsa") + "</div>" +
@@ -182,14 +184,18 @@
         '<div class="vacio vacio--pagina"><div class="vacio__icono">' + GO.icono("alerta") + "</div>" +
         '<h1 class="vacio__titulo">No pudimos cargar el producto</h1>' +
         '<p class="vacio__texto">Revisa tu conexión e intenta de nuevo.</p>' +
-        '<button type="button" class="btn btn--oscuro" onclick="window.location.reload()">Reintentar</button></div>';
+        '<button type="button" class="btn btn--oscuro" data-reintentar>Reintentar</button></div>';
       return;
     }
     if (!producto) { mostrarNoEncontrado(cont); return; }
 
-    document.title = producto.nombre + (producto.marca ? " · " + producto.marca : "") + " | GO Skin Care & Beauty";
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", producto.resumen || ("Compra " + producto.nombre + " original en GO Skin Care & Beauty. Pedidos por WhatsApp."));
+    if (GO.seo) {
+      GO.seo.producto(producto);
+    } else {
+      document.title = producto.nombre + (producto.marca ? " · " + producto.marca : "") + " | GO Skin Care & Beauty";
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", producto.resumen || ("Compra " + producto.nombre + " original en GO Skin Care & Beauty. Pedidos por WhatsApp."));
+    }
 
     cont.innerHTML = htmlFicha(producto);
     conectarFicha(producto);
