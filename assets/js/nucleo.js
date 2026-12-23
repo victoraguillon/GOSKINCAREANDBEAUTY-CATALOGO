@@ -9,8 +9,35 @@
   const cfg = window.GO_CONFIG;
   const GO = (window.GO = window.GO || {});
   GO.cfg = cfg;
+
+  // Enlaces de recuperación de contraseña: Supabase los devuelve en el hash.
+  // Si llegan a otra página, se llevan a cuenta.html sin perder el enlace.
+  const parametrosHash = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+  const tipoHash = parametrosHash.get("type");
+  const traeTokens = parametrosHash.has("access_token") && parametrosHash.has("refresh_token");
+  const traeError = parametrosHash.has("error_code") || parametrosHash.has("error");
+  const enCuenta = /\/cuenta\.html$/i.test(window.location.pathname);
+  if (/\/admin\.html$/i.test(window.location.pathname)) {
+    // El panel no usa el hash de recuperación: si llega aquí, se atiende en Mi cuenta.
+    if ((traeTokens && tipoHash === "recovery") || traeError) {
+      window.location.replace("cuenta.html" + window.location.hash);
+      return;
+    }
+  } else if (!enCuenta) {
+    if (traeError) {
+      window.location.replace("cuenta.html" + window.location.hash);
+      return;
+    }
+    if (traeTokens && tipoHash === "recovery") {
+      window.location.replace("cuenta.html" + window.location.hash);
+      return;
+    }
+  }
+  GO.recuperacionActiva = enCuenta && traeTokens && tipoHash === "recovery";
+  GO.hashRecuperacionConError = enCuenta && traeError;
+
   GO.db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
   GO.AJUSTES_DEFECTO = {
@@ -18,9 +45,9 @@
     instagram: "https://www.instagram.com/skincarebeautygoma/",
     instagram_usuario: "skincarebeautygoma",
     email_contacto: null,
-    hero_etiqueta: "Dermatológicamente aprobado",
-    hero_titulo: "Cuidado de la piel, sin ruido.",
-    hero_subtitulo: "Productos originales seleccionados para acompañar tu rutina diaria.",
+    hero_etiqueta: "Skin Care & Beauty",
+    hero_titulo: "Productos originales para tu rutina.",
+    hero_subtitulo: "Skincare y belleza seleccionados para acompañar tu día a día. Pedidos y asesoría por WhatsApp.",
     banner_texto: "Productos originales · Asesoría personalizada · Pedidos por WhatsApp",
     envios_texto: "El envío y el pago se coordinan por WhatsApp con una persona del equipo."
   };

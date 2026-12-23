@@ -1,12 +1,12 @@
 # GO Skin Care & Beauty — Catálogo Online
 
-Catálogo en español para GO Skin Care & Beauty: productos, carrito, pedidos por WhatsApp y panel administrativo completo.
+Catálogo en español para GO Skin Care & Beauty: portada, catálogo, ficha de producto, carrito, pedidos por WhatsApp, cuentas de clienta y panel administrativo.
 
 ## Stack
 
-- HTML / CSS / Vanilla JavaScript (sin framework ni build)
+- HTML / CSS / JavaScript vanilla (sin framework ni build)
 - Supabase (Postgres + Auth + Storage) — plan gratuito
-- Netlify — host gratuito propuesto: `goskincarebeauty.netlify.app`
+- Vercel — producción en `https://goskincarebeauty.vercel.app`
 
 ## Estructura
 
@@ -15,55 +15,62 @@ CATALOGO-GOSKINCAREANDBEAUTY/
 ├── index.html        # Portada
 ├── catalogo.html     # Catálogo con filtros
 ├── producto.html     # Ficha de producto (?slug=)
-├── carrito.html      # Carrito y resumen de pedido
-├── cuenta.html       # Login / registro / cuenta
+├── carrito.html      # Carrito y confirmación de pedido
+├── cuenta.html       # Ingreso, registro, recuperación de contraseña y cuenta
 ├── admin.html        # Panel administrativo
-├── assets/           # CSS, JS, imágenes
-├── docs/mockups/     # Galería de capturas de pantalla
-└── ...
+├── 404.html          # Página no encontrada
+├── robots.txt / sitemap.xml
+├── vercel.json       # Cabeceras de seguridad
+├── assets/           # CSS, JS, fuentes vendorizadas e imágenes
+└── docs/guia-cliente # Guía de uso breve (HTML + PDF)
 ```
 
-## Configuración inicial en Supabase
+## Configuración
 
-1. Crear proyecto en Supabase (plan gratuito).
-2. Aplicar migraciones SQL desde `supabase/migrations/` en el dashboard de SQL.
-3. Crear bucket `product-images` público.
-4. Copiar la URL del proyecto y la clave publishable en `assets/js/config.js`.
+- Proyecto Supabase: `glqyfgbgsecxxyttsgdu` (la URL y la clave publishable viven en `assets/js/config.js`).
+- Bucket de Storage: `product-images` (público).
+- `mailer_autoconfirm: true` y proveedor `email` activo.
+- Redirect URL de recuperación de contraseña: `https://goskincarebeauty.vercel.app/cuenta.html` (agregar en Authentication → URL Configuration).
+- El catálogo se administra desde `/admin.html`. El superadmin actual es `goskincarebeautydev@gmail.com`.
 
-## Confirmación de email
+## Panel administrativo
 
-⚠️ **Importante**: la confirmación por email debe estar DESACTIVADA para que el registro funcione sin verificar correo.
+Secciones: Inicio, Productos, Categorías, Pedidos, Ajustes y Equipo (solo superadmin).
+Roles: `superadmin`, `admin`, `cliente`, `invitado`.
 
-Dashboard de Supabase → Authentication → Sign In / Providers → Email → **Confirm email: OFF**
-
-Sin este cambio los usuarios se registran pero no pueden iniciar sesión hasta confirmar el correo.
-
-## Promover superadmin
-
-Después de crear tu cuenta con el email que quieras usar como superadmin, ejecutar en SQL:
+Para promover un superadmin:
 
 ```sql
 update public.perfiles set rol = 'superadmin', estado = 'aprobado' where email = 'tu@email.com';
 ```
 
-## Desplegar en Netlify
+## Pedidos
 
-1. Crear cuenta Netlify y conectar este repositorio (o arrastrar la carpeta a Netlify Drop).
-2. Netlify detectará `netlify.toml` (publish `.` sin build).
-3. El subdominio gratuito será `goskincarebeauty.netlify.app`.
+Los pedidos se guardan en Supabase con código `GO-000123` antes de abrir WhatsApp. El envío y el pago se coordinan por WhatsApp con el número configurado en Ajustes.
+
+## Desplegar en Vercel
+
+Requiere Vercel CLI y sesión iniciada:
+
+```
+vercel deploy --prod --yes --archive=tgz --scope team_ZCnJbOIBOZtKXbX88TaXuhIR
+```
+
+No hay auto-deploy desde GitHub; publicar con el comando anterior después de cada cambio.
+
+## Correo de recuperación de contraseña
+
+El envío usa el SMTP por defecto de Supabase, que es limitado y suele caer en spam. Para producción se recomienda configurar un SMTP propio (Resend, Brevo, etc.) en Authentication → SMTP Settings.
 
 ## Nota sobre el plan gratuito de Supabase
 
-Los proyectos gratuitos de Supabase se **pausan después de ~7 días sin actividad**. Entra al dashboard al menos una vez a la semana para mantenerlo activo.
+Los proyectos gratuitos se **pausan después de ~7 días sin actividad**. Entra al panel al menos una vez por semana o pasa a un plan pago. Conviene exportar un respaldo SQL periódicamente.
 
-## Reemplazar datos de demostración
+## Guía de uso
 
-Los productos actuales son placeholders (`assets/img/demo/*.jpg`). Cárgalos desde el panel administrativo (`/admin.html`) con fotos reales en WebP comprimidas por el navegador.
+- `docs/guia-cliente/index.html`
+- `docs/guia-cliente/Guia-de-uso-GO-Skin-Care-and-Beauty.pdf`
 
-## Contacto WhatsApp
+## Contacto
 
-Pedidos: `+58 412-1084502` (código `584121084502`). Envío y pago se coordinan por WhatsApp.
-
-## Soporte
-
-Cualquier duda, abre un issue en este repositorio.
+WhatsApp: `+58 412-1084502` (código `584121084502`). Instagram: `@skincarebeautygoma`.

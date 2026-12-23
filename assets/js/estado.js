@@ -454,6 +454,21 @@
     return data;
   };
 
+  api.solicitarRecuperacion = async function (email) {
+    const opciones = {};
+    if (window.location.hostname.toLowerCase() === "goskincarebeauty.vercel.app") {
+      opciones.redirectTo = window.location.origin + "/cuenta.html";
+    }
+    const { error } = await GO.db.auth.resetPasswordForEmail(email.trim(), opciones);
+    if (error) throw error;
+  };
+
+  api.actualizarClave = async function (password) {
+    const { data, error } = await GO.db.auth.updateUser({ password });
+    if (error) throw error;
+    return data;
+  };
+
   api.salir = async function () {
     GO.cerrarCajon();
     await GO.db.auth.signOut();
@@ -490,6 +505,11 @@
     if (/unable to validate email/i.test(m)) return "Revisa que el correo esté bien escrito.";
     if (/for security purposes/i.test(m)) return "Espera unos segundos antes de volver a intentarlo.";
     if (/signups not allowed/i.test(m)) return "El registro está desactivado por el momento. Escríbenos por WhatsApp.";
+    if (/auth session missing|session.*missing/i.test(m)) return "El enlace ya venció o se abrió en otro navegador. Solicita uno nuevo.";
+    if (/should be different|same.*password|password.*same/i.test(m)) return "La contraseña nueva debe ser distinta a la anterior.";
+    if (/expired|invalid.*token|token.*invalid/i.test(m)) return "El enlace ya venció o se usó antes. Solicita uno nuevo.";
+    if (/rate limit|only request this after|too many/i.test(m)) return "Hiciste varias solicitudes seguidas. Espera un momento antes de reintentar.";
+    if (/unable to send|error sending|smtp/i.test(m)) return "No pudimos enviar el correo en este momento. Inténtalo más tarde o escríbenos por WhatsApp.";
     return GO.errorMsg(error);
   };
 
@@ -543,6 +563,18 @@
       api.renderCarrito();
       GO.actualizarCabeceraSesion();
       document.dispatchEvent(new CustomEvent("go:sesion", { detail: { sesion: GO.sesion } }));
+    } else if (evento === "PASSWORD_RECOVERY") {
+      // No llamar a Supabase dentro del callback: se agenda en el siguiente tick.
+      GO.recuperacionActiva = true;
+      if (sesion && sesion.user) {
+        setTimeout(function () { aplicarSesion(sesion, false).catch(function () { /* seguimos */ }); }, 0);
+      }
+    } else if (evento === "SIGNED_IN" && GO.recuperacionActiva && sesion && sesion.user) {
+      setTimeout(function () {
+        if (GO.recuperacionActiva && GO.sesion.user && GO.sesion.user.id !== sesion.user.id) {
+          aplicarSesion(sesion, false).catch(function () { /* seguimos */ });
+        }
+      }, 0);
     } else if (evento === "TOKEN_REFRESHED" && sesion && GO.sesion.user) {
       GO.sesion.user = sesion.user;
     }

@@ -34,25 +34,58 @@
     caja.innerHTML = GO.icono(tipo === "exito" ? "check" : (tipo === "error" ? "alerta" : "info")) + "<span>" + GO.esc(mensaje) + "</span>";
   }
 
+  const MODOS_ACCESO = {
+    ingresar: {
+      titulo: "Ingresa a tu cuenta",
+      bajada: "Guarda tus favoritos y revisa tus pedidos desde cualquier dispositivo."
+    },
+    registrar: {
+      titulo: "Crea tu cuenta",
+      bajada: "Es rápido y opcional: con una cuenta conservas tu carrito, tus favoritos y el historial de pedidos."
+    },
+    recuperar: {
+      titulo: "Recupera tu contraseña",
+      bajada: "Escribe tu correo y te enviamos un enlace para elegir una contraseña nueva."
+    },
+    "nueva-clave": {
+      titulo: "Elige una contraseña nueva",
+      bajada: "Escribe y confirma la contraseña que quieres usar desde ahora."
+    }
+  };
+
   function pestanaAcceso(cual) {
-    const esIngresar = cual !== "registrar";
+    if (!MODOS_ACCESO[cual]) cual = "ingresar";
+    const conPestanas = cual === "ingresar" || cual === "registrar";
+    const pestanas = $("acceso-pestanas");
+    if (pestanas) pestanas.hidden = !conPestanas;
     GO.qsa("[data-pestana-acceso]").forEach((b) => {
-      const activo = b.getAttribute("data-pestana-acceso") === (esIngresar ? "ingresar" : "registrar");
+      const activo = b.getAttribute("data-pestana-acceso") === cual;
       b.setAttribute("aria-selected", activo ? "true" : "false");
       b.classList.toggle("activo", activo);
       b.tabIndex = activo ? 0 : -1;
     });
-    const fIngresar = $("form-ingresar");
-    const fRegistrar = $("form-registrar");
-    if (fIngresar) fIngresar.hidden = !esIngresar;
-    if (fRegistrar) fRegistrar.hidden = esIngresar;
+    [["form-ingresar", "ingresar"], ["form-registrar", "registrar"], ["form-recuperar", "recuperar"], ["form-nueva-clave", "nueva-clave"]].forEach(function (par) {
+      const form = $(par[0]);
+      if (form) form.hidden = par[1] !== cual;
+    });
+    const info = MODOS_ACCESO[cual];
     const titulo = $("acceso-titulo");
     const bajada = $("acceso-bajada");
-    if (titulo) titulo.textContent = esIngresar ? "Ingresa a tu cuenta" : "Crea tu cuenta";
-    if (bajada) bajada.textContent = esIngresar
-      ? "Guarda tus favoritos y revisa tus pedidos desde cualquier dispositivo."
-      : "Es rápido y opcional: con una cuenta conservas tu carrito, tus favoritos y el historial de pedidos.";
-    avisoAcceso("");
+    if (titulo) titulo.textContent = info.titulo;
+    if (bajada) bajada.textContent = info.bajada;
+    if (cual !== "nueva-clave") avisoAcceso("");
+  }
+
+  function limpiarHash() {
+    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) { /* nada */ }
+  }
+
+  function mensajeErrorEnlace(codigo) {
+    const c = String(codigo || "").toLowerCase();
+    if (c.indexOf("expired") !== -1 || c.indexOf("otp") !== -1) {
+      return "El enlace para cambiar la contraseña ya venció o se usó antes. Solicita uno nuevo.";
+    }
+    return "El enlace para cambiar la contraseña no es válido. Solicita uno nuevo.";
   }
 
   /* ---------- Botones de mostrar contraseña ---------- */
@@ -132,7 +165,99 @@
       });
     }
 
+    const irRecuperar = $("ir-recuperar");
+    if (irRecuperar) {
+      irRecuperar.addEventListener("click", function () {
+        pestanaAcceso("recuperar");
+        const campo = $("recuperar-email");
+        const emailIngresado = fIngresar ? fIngresar.querySelector('[name="email"]').value.trim() : "";
+        if (campo && emailIngresado && !campo.value) campo.value = emailIngresado;
+        if (campo) { try { campo.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+      });
+    }
+
+    GO.qsa("[data-volver-ingresar]").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        pestanaAcceso("ingresar");
+        const campo = $("ingresar-email");
+        if (campo) { try { campo.focus({ preventScroll: true }); } catch (e) { /* nada */ } }
+      });
+    });
+
+    const fRecuperar = $("form-recuperar");
+    if (fRecuperar) {
+      fRecuperar.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+        avisoAcceso("");
+        const email = fRecuperar.querySelector('[name="email"]').value.trim();
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          avisoAcceso("Revisa que el correo esté bien escrito.", "error");
+          return;
+        }
+        const boton = fRecuperar.querySelector('button[type="submit"]');
+        boton.disabled = true;
+        boton.setAttribute("aria-busy", "true");
+        try {
+          await GO.estado.solicitarRecuperacion(email);
+          avisoAcceso("Si existe una cuenta con ese correo, te enviamos un enlace para cambiar la contraseña. Revisa tu bandeja de entrada y la carpeta de spam. El enlace vence en una hora.", "exito");
+        } catch (error) {
+          avisoAcceso(GO.estado.mensajeAuth(error), "error");
+        }
+        boton.disabled = false;
+        boton.removeAttribute("aria-busy");
+      });
+    }
+
+    const fNueva = $("form-nueva-clave");
+    if (fNueva) {
+      fNueva.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+        avisoAcceso("");
+        const clave = fNueva.querySelector('[name="password"]').value;
+        const clave2 = fNueva.querySelector('[name="password2"]').value;
+        if (clave.length < 6) { avisoAcceso("La contraseña debe tener al menos 6 caracteres.", "error"); return; }
+        if (clave !== clave2) { avisoAcceso("Las dos contraseñas no coinciden. Escríbelas de nuevo.", "error"); return; }
+        const boton = fNueva.querySelector('button[type="submit"]');
+        boton.disabled = true;
+        boton.setAttribute("aria-busy", "true");
+        try {
+          await GO.estado.actualizarClave(clave);
+          fNueva.reset();
+          GO.recuperacionActiva = false;
+          limpiarHash();
+          await GO.estado.salir();
+          pestanaAcceso("ingresar");
+          avisoAcceso("Tu contraseña quedó actualizada. Ingresa con tu correo y la nueva contraseña.", "exito");
+          GO.toast("Contraseña actualizada.");
+        } catch (error) {
+          const mensaje = GO.estado.mensajeAuth(error);
+          if (/auth session missing|session.*missing|expired|invalid.*token|token.*invalid/i.test(String((error && error.message) || ""))) {
+            GO.recuperacionActiva = false;
+            pestanaAcceso("recuperar");
+            avisoAcceso(mensaje, "error");
+          } else {
+            avisoAcceso(mensaje, "error");
+          }
+        }
+        boton.disabled = false;
+        boton.removeAttribute("aria-busy");
+      });
+    }
+
+    GO.qsa("[data-cancelar-recuperacion]").forEach(function (boton) {
+      boton.addEventListener("click", async function () {
+        boton.disabled = true;
+        GO.recuperacionActiva = false;
+        limpiarHash();
+        try { await GO.estado.salir(); } catch (e) { /* seguimos */ }
+        pestanaAcceso("ingresar");
+        boton.disabled = false;
+      });
+    });
+
     conectarVerClaves();
+    // Si la página abrió desde un enlace de recuperación, el hash ya no hace falta.
+    if (GO.recuperacionActiva) limpiarHash();
   }
 
   /* ---------- Panel: pestañas ---------- */
@@ -413,6 +538,12 @@
   }
 
   function render() {
+    if (GO.recuperacionActiva) {
+      mostrar("acceso");
+      pedidosCargados = false;
+      pestanaAcceso("nueva-clave");
+      return;
+    }
     if (GO.sesion && GO.sesion.user) {
       mostrar("panel");
       pintarCabecera();
@@ -423,13 +554,18 @@
     } else {
       mostrar("acceso");
       pedidosCargados = false;
-      pestanaAcceso("ingresar");
+      const quiereRecuperar = new URLSearchParams(window.location.search).get("recuperar") === "1" || window.location.hash === "#recuperar";
+      pestanaAcceso(quiereRecuperar ? "recuperar" : "ingresar");
     }
   }
 
   document.addEventListener("go:sesion", function () {
     if (document.body.dataset.pagina !== "cuenta") return;
-    if (GO.sesion && GO.sesion.user) {
+    if (GO.recuperacionActiva) {
+      mostrar("acceso");
+      pedidosCargados = false;
+      pestanaAcceso("nueva-clave");
+    } else if (GO.sesion && GO.sesion.user) {
       render();
     } else {
       pedidosCargados = false;
@@ -455,7 +591,22 @@
     conectarAcceso();
     conectarPestanas();
     conectarDatos();
-    if (window.location.hash === "#registro") {
+
+    let codigoErrorEnlace = "";
+    if (GO.hashRecuperacionConError) {
+      const hp = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
+      codigoErrorEnlace = hp.get("error_code") || hp.get("error") || "enlace";
+      limpiarHash();
+    }
+
+    if (codigoErrorEnlace) {
+      mostrar("acceso");
+      pedidosCargados = false;
+      pestanaAcceso("ingresar");
+      avisoAcceso(mensajeErrorEnlace(codigoErrorEnlace), "error");
+      return;
+    }
+    if (!GO.recuperacionActiva && window.location.hash === "#registro") {
       pestanaAcceso("registrar");
     }
     render();

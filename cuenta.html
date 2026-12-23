@@ -31,17 +31,12 @@
       <div class="contenedor acceso__grid">
         <div class="acceso__arte">
           <img src="assets/img/demo/about.jpg" alt="Ritual de skincare de GO Skin Care &amp; Beauty" loading="lazy">
-          <div class="acceso__frase">
-            <p>Tu rutina, tus favoritos y tus pedidos en un solo lugar.</p>
-            <span>GO Skin Care &amp; Beauty</span>
-          </div>
         </div>
 
         <div class="acceso__caja">
           <img class="acceso__logo" src="assets/img/brand/logo-completo.png" alt="GO Skin Care &amp; Beauty" width="150" height="66">
-          <span class="sobretitulo">Mi cuenta</span>
 
-          <div class="pestanas" role="tablist" aria-label="Acceso a tu cuenta" style="margin-top:1rem">
+          <div class="pestanas" id="acceso-pestanas" role="tablist" aria-label="Acceso a tu cuenta" style="margin-top:1.4rem">
             <button type="button" role="tab" data-pestana-acceso="ingresar" aria-selected="true">Ingresar</button>
             <button type="button" role="tab" data-pestana-acceso="registrar" aria-selected="false" tabindex="-1">Crear cuenta</button>
           </div>
@@ -63,9 +58,50 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
+              <div class="campo__pie">
+                <button type="button" class="enlace-texto" id="ir-recuperar">¿Olvidaste tu contraseña?</button>
+              </div>
             </div>
             <button type="submit" class="btn btn--oscuro btn--bloque btn--grande">Ingresar</button>
             <p class="form-acceso__nota">¿Todavía no tienes cuenta? Toca «Crear cuenta» arriba. Es opcional: también puedes comprar como invitada.</p>
+          </form>
+
+          <!-- Recuperar contraseña: pedir el correo -->
+          <form class="form-acceso" id="form-recuperar" hidden novalidate style="margin-top:1.25rem">
+            <p class="form-acceso__intro">Escribe el correo de tu cuenta y te enviamos un enlace para elegir una contraseña nueva.</p>
+            <div class="campo">
+              <label for="recuperar-email">Correo electrónico</label>
+              <input id="recuperar-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="tucorreo@ejemplo.com" required>
+            </div>
+            <button type="submit" class="btn btn--oscuro btn--bloque btn--grande">Enviar enlace</button>
+            <p class="form-acceso__nota">Si el correo está registrado, te llegará un mensaje de GO Skin Care &amp; Beauty. Revisa también la carpeta de spam o correo no deseado.</p>
+            <p class="form-acceso__nota"><button type="button" class="enlace-texto" data-volver-ingresar>Volver a ingresar</button></p>
+          </form>
+
+          <!-- Nueva contraseña: se muestra al abrir el enlace del correo -->
+          <form class="form-acceso" id="form-nueva-clave" hidden novalidate style="margin-top:1.25rem">
+            <p class="form-acceso__intro">Ya validamos tu enlace. Elige una contraseña nueva de al menos 6 caracteres.</p>
+            <div class="campo">
+              <label for="nueva-clave">Nueva contraseña</label>
+              <div class="campo__clave">
+                <input id="nueva-clave" name="password" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                <button type="button" class="campo__ojo" data-ver-clave="nueva-clave" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="nueva-clave-2">Repite la contraseña</label>
+              <div class="campo__clave">
+                <input id="nueva-clave-2" name="password2" type="password" autocomplete="new-password" placeholder="Escríbela de nuevo" required>
+                <button type="button" class="campo__ojo" data-ver-clave="nueva-clave-2" aria-label="Mostrar contraseña" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--oscuro btn--bloque btn--grande">Guardar nueva contraseña</button>
+            <p class="form-acceso__nota">Al guardarla se cierra la sesión de recuperación. Después ingresa con tu correo y la contraseña nueva.</p>
+            <p class="form-acceso__nota"><button type="button" class="enlace-texto" data-cancelar-recuperacion>Cancelar y volver a ingresar</button></p>
           </form>
 
           <!-- Crear cuenta -->

@@ -8,7 +8,7 @@
   const GO = window.GO;
 
   function tituloHero(texto) {
-    const t = String(texto || "Cuidado de la piel, sin ruido.").trim();
+    const t = String(texto || "Productos originales para tu rutina.").trim();
     const coma = t.indexOf(",");
     if (coma > 0 && coma < t.length - 1) {
       return GO.esc(t.slice(0, coma + 1)) + "<br><em>" + GO.esc(t.slice(coma + 1).trim()) + "</em>";
@@ -29,17 +29,6 @@
     if (etiqueta) etiqueta.textContent = a.hero_etiqueta || GO.AJUSTES_DEFECTO.hero_etiqueta;
     if (titulo) titulo.innerHTML = tituloHero(a.hero_titulo);
     if (texto) texto.textContent = a.hero_subtitulo || GO.AJUSTES_DEFECTO.hero_subtitulo;
-  }
-
-  function pintarCinta() {
-    const pista = document.getElementById("cinta-pista");
-    if (!pista) return;
-    let items = String(GO.ajustes.banner_texto || GO.AJUSTES_DEFECTO.banner_texto)
-      .split(/\s*[·•|]\s*/).map((x) => x.trim()).filter(Boolean);
-    if (!items.length) items = ["Productos originales", "Asesoría personalizada", "Pedidos por WhatsApp"];
-    while (items.length < 5) items = items.concat(items);
-    const grupo = '<div class="cinta__grupo">' + items.map((x) => "<span>" + GO.esc(x) + "</span>").join("") + "</div>";
-    pista.innerHTML = grupo + '<div class="cinta__grupo" aria-hidden="true">' + items.map((x) => "<span>" + GO.esc(x) + "</span>").join("") + "</div>";
   }
 
   function pintarCategorias(categorias, productos) {
@@ -87,7 +76,6 @@
 
   GO.alCargar(async function () {
     pintarHero();
-    pintarCinta();
     try {
       const [resProductos, resCategorias] = await Promise.all([
         GO.db.from("productos").select("id, slug, nombre, marca, categoria_id, precio, tamano, resumen, imagenes, destacado, disponible, visible, orden").eq("visible", true).order("orden", { ascending: true }),

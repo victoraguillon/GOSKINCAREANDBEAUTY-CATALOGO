@@ -145,10 +145,8 @@
     return (
       '<div class="adm-acceso">' +
         '<div class="adm-acceso__caja">' +
-          '<div class="adm-acceso__marca">' + marcaHtml() +
-            '<span class="adm-acceso__etiqueta">' + icono("candado") + " Panel</span>" +
-          "</div>" +
-          "<h1>Ingresa al <em>panel</em></h1>" +
+          '<div class="adm-acceso__marca">' + marcaHtml() + "</div>" +
+          "<h1>Acceso del equipo</h1>" +
           "<p>Acceso exclusivo para el equipo de GO Skin Care &amp; Beauty. Si todavía no tienes cuenta, creala en <a href=\"cuenta.html#registro\" style=\"color:var(--rosa-oscuro);border-bottom:1px solid currentColor\">Mi cuenta</a> y pide acceso.</p>" +
           '<form id="adm-login" novalidate>' +
             '<div class="campo"><label for="adm-email">Correo electrónico</label><input id="adm-email" name="email" type="email" autocomplete="username" placeholder="tu@correo.com" required></div>' +
@@ -156,9 +154,10 @@
               '<div style="position:relative"><input id="adm-clave" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required style="padding-right:3.2rem">' +
                 '<button type="button" class="icono-btn" data-ver-clave="adm-clave" aria-label="Mostrar contraseña" style="position:absolute;right:4px;top:50%;transform:translateY(-50%)">' + icono("ojo") + "</button>" +
               "</div>" +
+              '<div class="campo__pie"><a href="cuenta.html?recuperar=1">¿Olvidaste tu contraseña?</a></div>' +
             "</div>" +
             '<div id="adm-login-error" class="aviso-caja aviso-caja--error" hidden></div>' +
-            '<button type="submit" class="btn btn--oscuro btn--bloque">Entrar al panel</button>' +
+            '<button type="submit" class="btn btn--oscuro btn--bloque">Entrar</button>' +
           "</form>" +
           '<p class="adm-acceso__pie"><a href="index.html">← Volver a la tienda</a></p>' +
         "</div>" +
@@ -190,7 +189,7 @@
         mostrarAviso("adm-login-error", mensajeAuth(error), "error");
         boton.disabled = false;
         boton.removeAttribute("aria-busy");
-        boton.textContent = "Entrar al panel";
+        boton.textContent = "Entrar";
       }
     });
     setTimeout(() => { const campo = $("adm-email"); if (campo) { try { campo.focus({ preventScroll: true }); } catch (e) { /* nada */ } } }, 60);
