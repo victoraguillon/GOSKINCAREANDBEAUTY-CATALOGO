@@ -57,6 +57,8 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--alto-cabecera) + 16px);
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -70,6 +72,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.sin-scroll {
@@ -381,6 +384,11 @@ h1 em, h2 em, h3 em, .serif em {
 }
 
 /* ---------- Cabecera ---------- */
+
+/* El contenedor no debe limitar el sticky de la cabecera */
+#go-shell-top {
+  display: contents;
+}
 
 .cabecera {
   position: sticky;
